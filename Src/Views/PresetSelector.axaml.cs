@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -43,14 +44,14 @@ public partial class PresetSelector : UserControl
         set => SetValue(SelectedPresetProperty, value);
     }
 
-    /// <summary>Reports the clicked preset, and only the preset. This control used to publish the row
+    /// <summary>Reports the selected preset, and only the preset. This control used to publish the row
     /// index alongside it; nothing may reintroduce that. The rows here are a filtered, re-sorted view of
     /// the preset list, so a row index is an index into a subset -- and the one caller that consumed it
     /// used it as a user memory slot number, which meant a non-empty search box made Save User Tone
     /// overwrite a different saved sound. See <c>UserToneSlots</c> for how that number is derived now.</summary>
-    public void PresetDataGrid_CellPointerPressed(object? sender, DataGridCellPointerPressedEventArgs? args)
+    public void PresetTreeDataGrid_SelectionChanged(object? sender, TreeDataGridSelectionChangedEventArgs args)
     {
-        if (args?.Row.DataContext is Integra7Preset preset) SelectedPreset = preset;
+        if (sender is TreeDataGrid { RowSelection.SelectedItem: Integra7Preset preset }) SelectedPreset = preset;
     }
 
     /// <summary>Keep the selected preset visible. Reacting to the property *change* (rather than to the
@@ -59,7 +60,23 @@ public partial class PresetSelector : UserControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property == PresetsProperty)
+        {
+            if (change.OldValue is INotifyCollectionChanged oldPresets)
+                oldPresets.CollectionChanged -= Presets_CollectionChanged;
+            if (change.NewValue is INotifyCollectionChanged newPresets)
+                newPresets.CollectionChanged += Presets_CollectionChanged;
+        }
+
         if (change.Property == SelectedPresetProperty || change.Property == PresetsProperty)
+            ScrollToSelected();
+    }
+
+    private void Presets_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (SelectedPreset is not { } selected) return;
+        if ((e.Action == NotifyCollectionChangedAction.Reset && Presets?.Contains(selected) == true) ||
+            e.NewItems?.Contains(selected) == true)
             ScrollToSelected();
     }
 
@@ -72,15 +89,25 @@ public partial class PresetSelector : UserControl
 
     private void ScrollToSelected()
     {
-        // Deferred: the DataGrid can only scroll to a row once it has been measured and its rows exist.
+        // Deferred: the TreeDataGrid can only scroll to a row once it has been measured and its rows exist.
         Dispatcher.UIThread.Post(() =>
         {
             var selected = SelectedPreset;
+            var presets = Presets;
             // Scroll by identity, never by index: the list is filtered (search text, unloaded SRX banks)
             // and re-sorted, so row indices are not stable. The selection can also be filtered out of the
             // visible list entirely while remaining the selected preset — nothing to scroll to then.
-            if (selected is null || Presets is null || !Presets.Contains(selected)) return;
-            PresetDataGrid.ScrollIntoView(selected, null);
+            var selection = PresetTreeDataGrid.RowSelection;
+            if (selected is null || presets is null || !presets.Contains(selected))
+            {
+                selection?.Clear();
+                return;
+            }
+
+            var index = presets.IndexOf(selected);
+            if (index < 0) return;
+            selection?.Select(index);
+            PresetTreeDataGrid.RowsPresenter?.BringIntoView(index);
         }, DispatcherPriority.Loaded);
     }
 }

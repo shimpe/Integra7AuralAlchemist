@@ -450,7 +450,7 @@
                                             <local:PresetSelector SearchText="{Binding SearchTextPreset, Mode=TwoWay}"
                                                                   Presets="{Binding Presets}"
                                                                   SelectedPreset="{Binding SelectedPreset, Mode=TwoWay}"
-                                                                  MaxWidth="640"
+                                                                  MaxWidth="656"
                                                                   VerticalAlignment="Stretch"
                                                                   VerticalContentAlignment="Stretch"
                                                                   IsEnabled="{Binding !IsLoading}"

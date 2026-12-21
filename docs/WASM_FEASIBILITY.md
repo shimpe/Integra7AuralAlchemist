@@ -53,7 +53,7 @@ The `GenerateParameterBlob` target moves with the library. Nothing about it is d
 runs at build time on the developer's machine and registers `Assets/parameters.bin` as an
 `AvaloniaResource`, so the blob is embedded in the assembly like every other asset.
 
-`Avalonia.Controls.DataGrid` and `FluentAvaloniaUI` are managed and run in the browser. (The first
+`TreeDataGrid.Controls.Avalonia` and `FluentAvaloniaUI` are managed and run in the browser. (The first
 version of this document also listed `Avalonia.Controls.ItemsRepeater`; the project no longer
 references it.) The owner-drawn controls (`RotaryKnobDial`, `EqCurveControl`, `PmtZoneEditorControl`,
 `LayerMapControl`, `MorphPadControl`, the envelope editors) are plain `Render` overrides — nothing

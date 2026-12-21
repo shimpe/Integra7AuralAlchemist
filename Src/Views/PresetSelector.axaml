@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:data="using:Integra7AuralAlchemist.Models.Data"
              mc:Ignorable="d"
              d:DesignWidth="800"
              d:DesignHeight="800"
@@ -10,7 +11,7 @@
              x:DataType="vm:MainWindowViewModel"
              x:Name="PresetSelectorControl">
 
-    <!-- Fill the available space (no fixed heights) so the DataGrid's own scrollbars engage:
+    <!-- Fill the available space (no fixed heights) so the TreeDataGrid's own scrollbars engage:
          vertical when the rows overflow a short window, horizontal when the columns overflow a
          narrow one. The host (MainWindow) bounds the width via MaxWidth. -->
     <Grid Margin="10" RowDefinitions="Auto,*" RowSpacing="10" MinWidth="280">
@@ -21,34 +22,29 @@
                  HorizontalAlignment="Stretch"
                  Text="{Binding #PresetSelectorControl.SearchText}" />
 
-        <DataGrid Grid.Row="1"
-                  Name="PresetDataGrid"
-                  SelectionMode="Single"
-                  ItemsSource="{Binding #PresetSelectorControl.Presets}"
-                  HorizontalAlignment="Stretch"
-                  VerticalAlignment="Stretch"
-                  SelectedItem="{Binding #PresetSelectorControl.SelectedPreset, Mode=OneWay}"
-                  CellPointerPressed="PresetDataGrid_CellPointerPressed">
-
-            <DataGrid.Styles>
-                <Style Selector="DataGridCell:current /template/ Grid#FocusVisual">
-                    <Setter Property="IsVisible"
-                            Value="false" />
-                </Style>
-            </DataGrid.Styles>
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Kind"
-                                    Binding="{Binding InternalUserDefinedStr}" />
-                <DataGridTextColumn Header="Tone Type"
-                                    Binding="{Binding ToneTypeStr}" />
-                <DataGridTextColumn Header="Tone Bank"
-                                    Binding="{Binding ToneBankStr}" />
-                <DataGridTextColumn Header="Tone Name"
-                                    Binding="{Binding Name}" />
-                <DataGridTextColumn Header="Category"
-                                    Binding="{Binding CategoryStr}" />
-            </DataGrid.Columns>
-        </DataGrid>
+        <TreeDataGrid Grid.Row="1"
+                      Name="PresetTreeDataGrid"
+                      SelectionMode="Row"
+                      ItemsSource="{Binding #PresetSelectorControl.Presets}"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      SelectionChanged="PresetTreeDataGrid_SelectionChanged">
+            <TreeDataGridTextColumn Header="Kind"
+                                    Binding="{Binding InternalUserDefinedStr}"
+                                    x:DataType="data:Integra7Preset" />
+            <TreeDataGridTextColumn Header="Tone Type"
+                                    Binding="{Binding ToneTypeStr}"
+                                    x:DataType="data:Integra7Preset" />
+            <TreeDataGridTextColumn Header="Tone Bank"
+                                    Binding="{Binding ToneBankStr}"
+                                    x:DataType="data:Integra7Preset" />
+            <TreeDataGridTextColumn Header="Tone Name"
+                                    Binding="{Binding Name}"
+                                    x:DataType="data:Integra7Preset" />
+            <TreeDataGridTextColumn Header="Category"
+                                    Binding="{Binding CategoryStr}"
+                                    x:DataType="data:Integra7Preset" />
+        </TreeDataGrid>
     </Grid>
 
 </UserControl>

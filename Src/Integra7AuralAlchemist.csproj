@@ -32,13 +32,17 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="12.2.2" />
+        <!-- FluentAvaloniaUI still depends on DataGrid; preserve its prior resolved version while this app uses TreeDataGrid. -->
         <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2"/>
+        <PackageReference Include="TreeDataGrid.Controls.Avalonia" Version="12.2.0"/>
         <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
         <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2"/>
         <!-- Condition below is needed to remove the dev-tools package from build output in Release configuration. -->
         <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3"/>
         <PackageReference Include="ReactiveUI.Avalonia.Reactive" Version="12.1.9"/>
-        <PackageReference Include="ReactiveUI.Reactive" Version="28.1.0"/>
+        <!-- ReactiveUI.Avalonia.Reactive 12.1.x depends on ReactiveUI.Binding 12.1.x; 28.1.0
+             upgrades that dependency to 12.2.0, which causes a MethodAccessException at startup. -->
+        <PackageReference Include="ReactiveUI.Reactive" Version="28.0.0"/>
         <PackageReference Include="dynamicdata" Version="9.5.0"/>
         <PackageReference Include="FluentAvaloniaUI" Version="3.1.0"/>
         <PackageReference Include="OwnAudioSharp.Midi" Version="4.0.14"/>

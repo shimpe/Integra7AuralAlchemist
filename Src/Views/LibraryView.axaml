@@ -161,7 +161,7 @@
 
         <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="10">
 
-            <!-- The list. A ListBox with a header row rather than a DataGrid: a DataGrid's column bindings are
+            <!-- The list. A ListBox with a header row rather than a TreeDataGrid: a TreeDataGrid's column bindings are
                  resolved at runtime (they are not Controls, so the XAML compiler leaves them alone), and on this
                  branch the build is the only check every binding gets. Inside an ItemTemplate with an x:DataType,
                  every path below is compiled and a wrong property name is a build error.

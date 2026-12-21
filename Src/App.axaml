@@ -126,6 +126,7 @@
 
     <Application.Styles>
         <sty:FluentAvaloniaTheme PreferUserAccentColor="True" />
+        <StyleInclude Source="avares://TreeDataGrid.Avalonia/Themes/Generic.axaml" />
 
         <!-- Scrollbars reserve space instead of floating over the content. Avalonia's default is to
              overlay them, which puts a scrollbar on top of whatever sits at the edge of a scrolling

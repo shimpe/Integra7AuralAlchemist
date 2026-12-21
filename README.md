@@ -214,7 +214,7 @@ dotnet publish Src/Integra7AuralAlchemist.csproj -c Release -r win-x64 --self-co
 ## How it is put together
 
 - **.NET 11** and C#, nullable enabled, Avalonia compiled bindings.
-- **[Avalonia](https://avaloniaui.net/) 12** for the user interface (Desktop, DataGrid, Inter font),
+- **[Avalonia](https://avaloniaui.net/) 12** for the user interface (Desktop, TreeDataGrid, Inter font),
   with **[FluentAvaloniaUI](https://github.com/amwx/FluentAvalonia)** controls.
 - **[ReactiveUI](https://www.reactiveui.net/) 24** (ReactiveUI.Avalonia, ReactiveUI.Reactive,
   ReactiveUI.SourceGenerators) and **[DynamicData](https://github.com/reactivemarbles/DynamicData)**

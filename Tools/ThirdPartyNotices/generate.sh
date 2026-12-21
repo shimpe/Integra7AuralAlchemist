@@ -44,13 +44,13 @@ done < "$work/resolved.txt"
 [ "$stale" -eq 0 ] || { echo "Update packages.txt (and components.txt where a licence source names a version)." >&2; exit 1; }
 
 # --- 2. Where each licence text comes from -------------------------------------------------------
-runtime_pack="$(ls -d "$nuget"/microsoft.netcore.app.runtime.*/10.* 2>/dev/null | sort -V | tail -1)"
+runtime_pack="$(ls -d "$nuget"/microsoft.netcore.app.runtime.*/11.* 2>/dev/null | sort -V | tail -1)"
 
 fetch() { # source -> text on stdout
     local src="$1"
     case "$src" in
         nuget:*)        cat "$nuget/${src#nuget:}" ;;
-        runtime-pack:*) [ -n "$runtime_pack" ] || { echo "No .NET 10 runtime pack in $nuget" >&2; exit 1; }
+        runtime-pack:*) [ -n "$runtime_pack" ] || { echo "No .NET 11 runtime pack in $nuget" >&2; exit 1; }
                         cat "$runtime_pack/${src#runtime-pack:}" ;;
         https://*)      curl -fsSL "$src" ;;
         *)              echo "Unknown licence source: $src" >&2; exit 1 ;;
