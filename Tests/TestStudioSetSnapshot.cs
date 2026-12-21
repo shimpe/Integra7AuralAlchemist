@@ -577,7 +577,7 @@ public class StudioSetSnapshotServiceTests
                 [new SnapshotValue(path, "World Pop Set", 42)]),
         ]);
 
-        Assert.DoesNotThrowAsync(async () => await StudioSetSnapshotService.RestoreAsync(domain, snapshot, NoRealMidi()));
+        await Assert.DoesNotThrowAsync(async () => await StudioSetSnapshotService.RestoreAsync(domain, snapshot, NoRealMidi()));
         Assert.That(d.LookupSingleParameterDisplayedValue(path), Is.EqualTo("World Pop Set"));
     }
 
@@ -700,7 +700,7 @@ public class StudioSetSnapshotServiceTests
             new SnapshotDomain("Temporary Studio Set", "Offset/Not Used", "Offset2/Not A Real Block", []),
         ]);
 
-        Assert.ThrowsAsync<SnapshotFormatException>(
+        await Assert.ThrowsAsync<SnapshotFormatException>(
             async () => await StudioSetSnapshotService.RestoreAsync(domain, snapshot, new NeverUsedLease()));
 
         Assert.That(api.Requests, Is.EqualTo(0), "an invalid snapshot must be rejected before any read");
@@ -725,7 +725,7 @@ public class StudioSetSnapshotServiceTests
             ]),
         ]);
 
-        Assert.ThrowsAsync<SnapshotFormatException>(
+        await Assert.ThrowsAsync<SnapshotFormatException>(
             async () => await StudioSetSnapshotService.RestoreAsync(domain, snapshot, new NeverUsedLease()));
 
         Assert.That(api.Requests, Is.EqualTo(0), "an invalid snapshot must be rejected before any read");
@@ -751,7 +751,7 @@ public class StudioSetSnapshotServiceTests
     /// UpdateFromDisplayedValue assigns the unmatched string to StringValue as-is, which is what poisons
     /// the context). This feature is the only caller of the bulk write in the whole application.</summary>
     [Test]
-    public void Refuses_to_bulk_write_a_block_whose_discriminator_matches_no_variant()
+    public async Task Refuses_to_bulk_write_a_block_whose_discriminator_matches_no_variant()
     {
         var api = new TestFailedReadKeepsValues.SilentApi();
         var domain = BuildDomain(api);
@@ -760,13 +760,13 @@ public class StudioSetSnapshotServiceTests
 
         d.ModifySingleParameterDisplayedValue("Studio Set Common Chorus/Chorus Type", "Not A Real Type");
 
-        var e = Assert.ThrowsAsync<InvalidOperationException>(async () => await d.WriteToIntegraAsync());
+        var e = await Assert.ThrowsAsync<InvalidOperationException>(async () => await d.WriteToIntegraAsync());
         Assert.That(e!.Message, Does.Contain("Offset2/Studio Set Common Chorus"));
         Assert.That(api.Transmissions, Is.EqualTo(0), "a misaligned payload must never reach the device");
     }
 
     [Test]
-    public void Bulk_writes_a_block_whose_discriminators_all_hold_legal_values()
+    public async Task Bulk_writes_a_block_whose_discriminators_all_hold_legal_values()
     {
         var api = new TestFailedReadKeepsValues.SilentApi();
         var domain = BuildDomain(api);
@@ -779,7 +779,7 @@ public class StudioSetSnapshotServiceTests
         // fire here too and the test could not tell a working guard from one that refuses everything.
         d.ModifySingleParameterDisplayedValue("Studio Set Common Chorus/Chorus Type", "Off");
 
-        Assert.DoesNotThrowAsync(async () => await d.WriteToIntegraAsync());
+        await Assert.DoesNotThrowAsync(async () => await d.WriteToIntegraAsync());
         Assert.That(api.Transmissions, Is.EqualTo(1));
     }
 }
@@ -867,7 +867,7 @@ public class ToneSnapshotServiceTests
     }
 
     [Test]
-    public void Refuses_to_restore_a_tone_into_a_part_holding_a_different_engine()
+    public async Task Refuses_to_restore_a_tone_into_a_part_holding_a_different_engine()
     {
         // These blocks are the temporary tone area, whose layout is the engine's: PCM Synth data written
         // into a part whose temporary tone is SuperNATURAL lands at addresses that mean something else.
@@ -875,7 +875,7 @@ public class ToneSnapshotServiceTests
         var domain = BuildDomain(api);
         var snapshot = ToneSnapshotOf("PCMS", 2);
 
-        var e = Assert.ThrowsAsync<SnapshotFormatException>(async () =>
+        var e = await Assert.ThrowsAsync<SnapshotFormatException>(async () =>
             await StudioSetSnapshotService.RestoreToneAsync(domain, snapshot, 4, "SN-S",
                 new StudioSetSnapshotServiceTests.NeverUsedLease()));
 
@@ -886,7 +886,7 @@ public class ToneSnapshotServiceTests
     }
 
     [Test]
-    public void Refuses_a_tone_snapshot_that_is_missing_a_block()
+    public async Task Refuses_a_tone_snapshot_that_is_missing_a_block()
     {
         // A tone restored without one of its blocks is part this patch and part whatever the part held
         // before -- worse than refusing, because nothing afterwards says which half is which.
@@ -896,7 +896,7 @@ public class ToneSnapshotServiceTests
         var dropped = blocks[^1];
         blocks.RemoveAt(blocks.Count - 1);
 
-        var e = Assert.ThrowsAsync<SnapshotFormatException>(async () =>
+        var e = await Assert.ThrowsAsync<SnapshotFormatException>(async () =>
             await StudioSetSnapshotService.RestoreToneAsync(domain, ToneSnapshotOf(ToneType, 2, blocks), 4,
                 ToneType, new StudioSetSnapshotServiceTests.NeverUsedLease()));
 
@@ -906,7 +906,7 @@ public class ToneSnapshotServiceTests
     }
 
     [Test]
-    public void Refuses_a_tone_snapshot_carrying_a_block_that_is_not_part_of_the_engine()
+    public async Task Refuses_a_tone_snapshot_carrying_a_block_that_is_not_part_of_the_engine()
     {
         // The other half of the same bijection. A block with no target would otherwise be silently
         // dropped, and a file that carries one is not the tone it claims to be.
@@ -916,7 +916,7 @@ public class ToneSnapshotServiceTests
         blocks.Add(("Temporary Tone Part 3", "Offset/Temporary SuperNATURAL Synth Tone",
             "Offset2/Not A Real Block"));
 
-        var e = Assert.ThrowsAsync<SnapshotFormatException>(async () =>
+        var e = await Assert.ThrowsAsync<SnapshotFormatException>(async () =>
             await StudioSetSnapshotService.RestoreToneAsync(domain, ToneSnapshotOf(ToneType, 2, blocks), 4,
                 ToneType, new StudioSetSnapshotServiceTests.NeverUsedLease()));
 
@@ -926,7 +926,7 @@ public class ToneSnapshotServiceTests
     }
 
     [Test]
-    public void Refuses_to_restore_a_studio_set_snapshot_as_a_tone()
+    public async Task Refuses_to_restore_a_studio_set_snapshot_as_a_tone()
     {
         // Reachable from the file picker: nothing about a .json file says which of the two it holds, and
         // "block (...) is not part of a SN-S tone" would be a riddle compared to saying what it is.
@@ -935,7 +935,7 @@ public class ToneSnapshotServiceTests
         var studioSet = new Integra7Snapshot(Integra7Snapshot.CurrentFormatVersion, "x",
             [new SnapshotDomain("Temporary Studio Set", "Offset/Not Used", "Offset2/Studio Set Common", [])]);
 
-        var e = Assert.ThrowsAsync<SnapshotFormatException>(async () =>
+        var e = await Assert.ThrowsAsync<SnapshotFormatException>(async () =>
             await StudioSetSnapshotService.RestoreToneAsync(domain, studioSet, 4, ToneType,
                 new StudioSetSnapshotServiceTests.NeverUsedLease()));
 
@@ -944,7 +944,7 @@ public class ToneSnapshotServiceTests
     }
 
     [Test]
-    public void Refuses_to_restore_a_tone_snapshot_as_a_studio_set()
+    public async Task Refuses_to_restore_a_tone_snapshot_as_a_studio_set()
     {
         // The mirror of the above, and the reason RestoreAsync checks Kind at all: without it the message
         // would blame the build ("contains a block this build does not recognise") for the user having
@@ -952,7 +952,7 @@ public class ToneSnapshotServiceTests
         var api = new TestFailedReadKeepsValues.SilentApi();
         var domain = BuildDomain(api);
 
-        var e = Assert.ThrowsAsync<SnapshotFormatException>(async () =>
+        var e = await Assert.ThrowsAsync<SnapshotFormatException>(async () =>
             await StudioSetSnapshotService.RestoreAsync(domain, ToneSnapshotOf(ToneType, 2),
                 new StudioSetSnapshotServiceTests.NeverUsedLease()));
 

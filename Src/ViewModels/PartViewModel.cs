@@ -322,14 +322,14 @@ public partial class PartViewModel : ViewModelBase
                     x => x._mwvm.SrxSlot4)
                 .Throttle(TimeSpan.FromMilliseconds(Constants.THROTTLE))
                 .DistinctUntilChanged()
-                .Select(tuple =>
+                .Select(properties =>
                 {
-                    var searchText = tuple.Item1;
-                    var srx01 = tuple.Item2;
-                    var srx02 = tuple.Item3;
-                    var srx03 = tuple.Item4;
-                    var srx04 = tuple.Item5;
-                    return FilterProvider.PresetFilter(searchText, srx01, srx02, srx03, srx04);
+                    return FilterProvider.PresetFilter(
+                        properties.Property1,
+                        properties.Property2,
+                        properties.Property3,
+                        properties.Property4,
+                        properties.Property5);
                 });
             var parFilterStudioSetMidiParameters = this.WhenAnyValue(x => x.SearchTextStudioSetMidi)
                 .Throttle(TimeSpan.FromMilliseconds(Constants.THROTTLE))

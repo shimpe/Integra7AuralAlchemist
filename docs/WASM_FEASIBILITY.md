@@ -36,16 +36,16 @@ So the work splits into four very unequal parts:
 
 ## 1. Project restructure
 
-Today `Src/Integra7AuralAlchemist.csproj` is a single `WinExe` targeting `net10.0`, with
+Today `Src/Integra7AuralAlchemist.csproj` is a single `WinExe` targeting `net11.0`, with
 `Avalonia.Desktop` and `Program.cs` starting a classic desktop lifetime.
 
 A browser build needs:
 
-- the application code in a **library** (either plain `net10.0`, or multi-targeted
-  `net10.0;net10.0-browser` if any code has to differ per platform),
+- the application code in a **library** (either plain `net11.0`, or multi-targeted
+  `net11.0;net11.0-browser` if any code has to differ per platform),
 - the existing desktop head keeping `Program.cs`, `Avalonia.Desktop`, the app manifest and the
   `.ico`,
-- a new **browser head** targeting `net10.0-browser`, referencing `Avalonia.Browser`, starting with
+- a new **browser head** targeting `net11.0-browser`, referencing `Avalonia.Browser`, starting with
   `SetupBrowserApp` instead of `StartWithClassicDesktopLifetime`, and shipping the usual
   `wwwroot/index.html` + `main.js`.
 

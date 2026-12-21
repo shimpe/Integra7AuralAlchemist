@@ -7,7 +7,7 @@ name: Release
 # branch filter, so a tag push does not trigger it. This one answers a different question — "is there
 # a runnable copy of this for each platform" — and only ever runs for a tag.
 #
-# The archives are self-contained: they carry the .NET 10 runtime with them, so nothing has to be
+# The archives are self-contained: they carry the .NET 11 runtime with them, so nothing has to be
 # installed on the machine that unpacks them. Every asset the application needs (the pictures, the
 # CSV name tables, the generated parameter database) is embedded in the assembly as an
 # AvaloniaResource, so an archive is the executable, its DLLs, the platform's native libraries and
@@ -39,7 +39,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Restore dependencies
         run: dotnet restore
@@ -76,7 +76,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Work out the version
         id: version

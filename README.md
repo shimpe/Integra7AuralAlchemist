@@ -191,7 +191,7 @@ finding a variation on a sound rather than a way of throwing dice at one.
 
 ## Building from source
 
-You need the **.NET 10 SDK**.
+You need the **.NET 11 SDK**.
 
 **With JetBrains Rider** (free for non-commercial use — https://www.jetbrains.com/rider/): open
 `Integra7AuralAlchemist.sln` and click *Run*.
@@ -213,7 +213,7 @@ dotnet publish Src/Integra7AuralAlchemist.csproj -c Release -r win-x64 --self-co
 
 ## How it is put together
 
-- **.NET 10** and C#, nullable enabled, Avalonia compiled bindings.
+- **.NET 11** and C#, nullable enabled, Avalonia compiled bindings.
 - **[Avalonia](https://avaloniaui.net/) 12** for the user interface (Desktop, DataGrid, Inter font),
   with **[FluentAvaloniaUI](https://github.com/amwx/FluentAvalonia)** controls.
 - **[ReactiveUI](https://www.reactiveui.net/) 24** (ReactiveUI.Avalonia, ReactiveUI.Reactive,

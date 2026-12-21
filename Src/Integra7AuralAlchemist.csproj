@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
         <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -14,39 +14,40 @@
         <AvaloniaResource Include="Assets\**"/>
     </ItemGroup>
     <ItemGroup>
-        <!-- ReactiveUI 24 split in two. The core's ReactiveCommand.Create answers a command over
-             RxVoid; the System.Reactive distribution, in the ReactiveUI.Reactive package, answers one
-             over Unit. This application, its view models and DynamicData all speak System.Reactive, so
-             the alias points the bare name at that flavour once, rather than in a using line at the top
-             of every view model. -->
+        <!-- ReactiveUI 28 splits the shared API from its System.Reactive flavour. The core's
+             ReactiveCommand.Create answers a command over RxVoid; the System.Reactive distribution,
+             in the ReactiveUI.Reactive package, answers one over Unit. This application, its view models
+             and DynamicData all speak System.Reactive, so the alias points the bare name at that flavour
+             once, rather than in a using line at the top of every view model. -->
         <Using Include="ReactiveUI.Reactive.ReactiveCommand" Alias="ReactiveCommand" />
         <!-- Same split, same reason: the core's RxSchedulers.MainThreadScheduler is now an ISequencer,
              while everything downstream of it here (DynamicData's ObserveOn, System.Reactive's
              operators) takes an IScheduler. Thirty-one call sites, one alias. -->
         <Using Include="ReactiveUI.Reactive.RxSchedulers" Alias="RxSchedulers" />
+        <Using Include="ReactiveUI.Reactive" />
+        <Using Include="ReactiveUI.Avalonia.Reactive" />
+        <Using Include="ReactiveUI.Binding" />
+        <Using Include="ReactiveUI.Binding.Reactive" />
+        <Using Include="ReactiveUI.Binding.Reactive.ObservableForProperty" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="12.1.0" />
-        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.0"/>
-        <PackageReference Include="Avalonia.Desktop" Version="12.1.0"/>
-        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0"/>
+        <PackageReference Include="Avalonia" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2"/>
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2"/>
         <!-- Condition below is needed to remove the dev-tools package from build output in Release configuration. -->
         <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3"/>
-        <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.0"/>
-        <PackageReference Include="ReactiveUI.Reactive" Version="24.0.0"/>
-        <PackageReference Include="dynamicdata" Version="9.4.33"/>
-        <PackageReference Include="FluentAvaloniaUI" Version="3.0.2"/>
-        <PackageReference Include="OwnAudioSharp.Midi" Version="4.0.8"/>
-        <PackageReference Include="ReactiveUI.SourceGenerators" Version="3.1.0">
+        <PackageReference Include="ReactiveUI.Avalonia.Reactive" Version="12.1.9"/>
+        <PackageReference Include="ReactiveUI.Reactive" Version="28.1.0"/>
+        <PackageReference Include="dynamicdata" Version="9.5.0"/>
+        <PackageReference Include="FluentAvaloniaUI" Version="3.1.0"/>
+        <PackageReference Include="OwnAudioSharp.Midi" Version="4.0.14"/>
+        <PackageReference Include="ReactiveUI.SourceGenerators" Version="7.2.0">
           <PrivateAssets>all</PrivateAssets>
-          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Serilog" Version="4.4.0" />
-        <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1"/>
-        <!-- Still a prerelease, and deliberately: 8.0.0-nblumhardt-02322 is the newest version published
-             at all. `dotnet list package outdated` does not flag it even with prereleases included, and
-             the newest stable is an older major. Revisit when an 8.x stable appears. -->
-        <PackageReference Include="Serilog.Sinks.File" Version="8.0.0-nblumhardt-02322" />
+        <PackageReference Include="Serilog" Version="4.4.2" />
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.1.2"/>
+        <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
     </ItemGroup>
 
     <!-- Build-time generation of the parameter database blob (Assets/parameters.bin). It is produced from

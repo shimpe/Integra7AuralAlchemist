@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Integra7AuralAlchemist.Models.Data;
 using Integra7AuralAlchemist.Models.Services;
 using Integra7AuralAlchemist.ViewModels;
-using ReactiveUI.Builder;
+using ReactiveUI.Reactive.Builder;
 
 namespace Tests;
 

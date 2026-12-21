@@ -398,7 +398,7 @@ public class TestMidiPort
 
         await using var holder = await port.AcquireAsync("user tone names 448-511");
 
-        var boom = Assert.ThrowsAsync<TimeoutException>(async () =>
+        var boom = await Assert.ThrowsAsync<TimeoutException>(async () =>
             await port.AcquireAsync("part 6 load"));
 
         Assert.That(boom!.Message, Does.Contain("part 6 load"));
@@ -417,7 +417,7 @@ public class TestMidiPort
 
         await using var holder = await port.AcquireAsync("user tone names 448-511");
 
-        var boom = Assert.ThrowsAsync<TimeoutException>(async () => await port.AcquireAsync("part 6 load"));
+        var boom = await Assert.ThrowsAsync<TimeoutException>(async () => await port.AcquireAsync("part 6 load"));
 
         Assert.That(boom!.Message, Does.Contain("user tone names 448-511"));
     }
