@@ -13,7 +13,6 @@ using Avalonia.Threading;
 using Integra7AuralAlchemist.Models.Data;
 using Integra7AuralAlchemist.Models.Domain;
 using Integra7AuralAlchemist.Models.Services;
-using ReactiveUI;
 using ReactiveUI.SourceGenerators;
 using Serilog;
 
@@ -23,8 +22,8 @@ public partial class MainWindowViewModel : ViewModelBase
 {
 #pragma warning disable CA1822 // Mark members as static
 #pragma warning disable CS8618 // Non-nullable field 'xxx' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
-    private readonly Integra7StartAddresses _i7startAddresses = new();
-    private readonly Integra7Parameters _i7parameters = new();
+    private readonly Integra7StartAddresses _i7StartAddresses = new();
+    private readonly Integra7Parameters _i7Parameters = new();
 
     [Reactive] private bool _rescanButtonEnabled = true;
     private Integra7Domain? _integra7Communicator;
@@ -425,16 +424,17 @@ public partial class MainWindowViewModel : ViewModelBase
     /// journal asked for -- which is the dependency order within a step (discriminators first, see
     /// <c>PendingEdit.Writes</c>) and the caller's order between steps. Undo and redo pass a single step;
     /// Compare passes the whole history at once.
-    ///
+    /// 
     /// The order between steps is the caller's because only the caller knows which way it is going:
     /// entering a comparison walks the history newest-first so a parameter edited twice lands on the oldest
     /// value it held, coming back walks it oldest-first so the same parameter lands on the newest. Both are
     /// also inherently dependency-safe across steps -- a discriminator and a knob that only exists under
     /// one of its values were edited in some order, and chronological order in either direction sets the
     /// discriminator before the write that needs it.
-    ///
+    /// 
     /// Returns false when the writes were not performed in full, so the caller can leave the journal
     /// describing the side the instrument is really on rather than the one it was moving to.</summary>
+    /// <param name="steps"></param>
     /// <param name="label">What to call this on the lease and in the log, e.g. "undo/redo".</param>
     private async Task<bool> ApplyEditsAsync(IReadOnlyList<PendingEdit> steps, string label)
     {
@@ -1813,23 +1813,21 @@ public partial class MainWindowViewModel : ViewModelBase
             SyncInfo = $"Randomising part {selected.ZeroBasedPartNo + 1}";
             // One conversation for the whole operation: it reads each block and writes it back, and
             // anything else writing in between would randomise around values that were never heard.
-            await using (var lease = await api.BeginConversationAsync("randomise tone"))
-            {
-                var changed = await ToneRandomisationService.RandomiseAsync(communicator, blocks,
-                    strengths, _randomiseRng, lease);
-                randomised = true;
-                SnapshotFailed = false;
-                // "Sent", not "applied": the device acknowledges no parameter write. Undo is named
-                // because it is the whole reason this is one step.
-                // Zero is reachable even with categories ticked: a low strength on a small range rounds
-                // the window to nothing, and an enum only moves on the draw. Reporting that as "sent 0
-                // parameters, undo takes it back" would offer to undo nothing and read as a failure.
-                SnapshotStatus = changed == 0
-                    ? "Nothing moved this time — the strengths were too low to change anything. " +
-                      "Raise them, or press Randomise again."
-                    : $"Sent {changed} randomised parameters to part " +
-                      $"{selected.ZeroBasedPartNo + 1}. Undo takes all of it back.";
-            }
+            await using var lease = await api.BeginConversationAsync("randomise tone");
+            var changed = await ToneRandomisationService.RandomiseAsync(communicator, blocks,
+                strengths, _randomiseRng, lease);
+            randomised = true;
+            SnapshotFailed = false;
+            // "Sent", not "applied": the device acknowledges no parameter write. Undo is named
+            // because it is the whole reason this is one step.
+            // Zero is reachable even with categories ticked: a low strength on a small range rounds
+            // the window to nothing, and an enum only moves on the draw. Reporting that as "sent 0
+            // parameters, undo takes it back" would offer to undo nothing and read as a failure.
+            SnapshotStatus = changed == 0
+                ? "Nothing moved this time — the strengths were too low to change anything. " +
+                  "Raise them, or press Randomise again."
+                : $"Sent {changed} randomised parameters to part " +
+                  $"{selected.ZeroBasedPartNo + 1}. Undo takes all of it back.";
         }
         catch (SnapshotFormatException e)
         {
@@ -1990,7 +1988,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 Log.Information("Connected to Integra7");
                 MidiDevices = "Connected to: " + INTEGRA_CONNECTION_STRING + " with device id " +
                               integra7Api.DeviceId().ToString("x2");
-                _integra7Communicator = new Integra7Domain(integra7Api, _i7startAddresses, _i7parameters);
+                _integra7Communicator = new Integra7Domain(integra7Api, _i7StartAddresses, _i7Parameters);
 
                 ObservableCollection<PartViewModel> pvm = [];
                 for (byte i = 0; i < 17; i++)
@@ -2008,7 +2006,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
                     var commonTab = i == 0;
                     var vm = new PartViewModel(this, commonTab ? (byte)255 : (byte)(i - 1),
-                        _i7startAddresses, _i7parameters, integra7Api,
+                        _i7StartAddresses, _i7Parameters, integra7Api,
                         _integra7Communicator, presets, commonTab);
                     await vm.InitializeParameterSourceCachesAsync();
                     pvm.Add(vm);
@@ -2565,7 +2563,7 @@ public partial class MainWindowViewModel : ViewModelBase
         // Before LibraryVm, whose "Compare this" callback reads CompareVm: a get-only property is null
         // until it is assigned, and the callback can run the moment the library's list is on screen.
         CompareVm = new CompareViewModel(
-            _i7parameters,
+            _i7Parameters,
             OpenSnapshotForComparisonAsync,
             LibrarySelectionForComparisonAsync,
             CaptureForComparisonAsync,
@@ -2704,7 +2702,7 @@ public partial class MainWindowViewModel : ViewModelBase
         // The folder arrives as a function rather than a value because the user can move the library while
         // this tab is open, and a pad saved afterwards has to follow it.
         MorphPadVm = new MorphPadViewModel(
-            _i7parameters,
+            _i7Parameters,
             PickMorphCornerAsync,
             MorphSelectedPartAsync,
             SaveMorphBlendAsync,
@@ -3033,12 +3031,12 @@ public partial class MainWindowViewModel : ViewModelBase
             return;
         }
 
-        var ParentControlModified = parameters.Any(spec => spec.Par.ParSpec.IsParent);
-        var PresetChanged = parameters.Any(spec =>
+        var parentControlModified = parameters.Any(spec => spec.Par.ParSpec.IsParent);
+        var presetChanged = parameters.Any(spec =>
             spec.Par.ParSpec.Path.Contains("Tone Bank Select") ||
             spec.Par.ParSpec.Path.Contains("Tone Bank Program Number"));
-        var HighImpactControlChanged = ParentControlModified || PresetChanged;
-        if (!HighImpactControlChanged)
+        var highImpactControlChanged = parentControlModified || presetChanged;
+        if (!highImpactControlChanged)
         {
             // Update the reported parameters and nothing else. There is deliberately no ForceUiRefresh
             // here: the controls follow the model through INotifyPropertyChanged, and the only thing a
@@ -3072,12 +3070,12 @@ public partial class MainWindowViewModel : ViewModelBase
         ForceUiRefresh(p.Start, p.Offset, p.Offset2, p.ParSpec.Path, p.ParSpec.IsParent);
     }
 
-    private void ForceUiRefresh(string StartAddressName, string OffsetAddressName, string Offset2AddressName,
-        string ParPath, bool ResyncNeeded)
+    private void ForceUiRefresh(string startAddressName, string offsetAddressName, string offset2AddressName,
+        string parPath, bool resyncNeeded)
     {
         if (PartViewModels != null)
             foreach (var pvm in PartViewModels)
-                pvm.ForceUiRefresh(StartAddressName, OffsetAddressName, Offset2AddressName, ParPath, ResyncNeeded);
+                pvm.ForceUiRefresh(startAddressName, offsetAddressName, offset2AddressName, parPath, resyncNeeded);
     }
 
     private async Task ResyncAllPartsAsync()
@@ -3095,7 +3093,7 @@ public partial class MainWindowViewModel : ViewModelBase
                     // resync, the tone domains and the partial view models, is still skipped because none of
                     // it exists yet. Before the mixer, skipping such a part entirely was right; after it,
                     // that left the previous Studio Set's tone names beside the new one's sounds.
-                    if (!pvm.IsCommonTab && !pvm.WantsRefresh)
+                    if (pvm is { IsCommonTab: false, WantsRefresh: false })
                     {
                         SyncInfo = $"Resync part {pvm.PartNo} mix state";
                         await pvm.ResyncMixStateAsync();
@@ -3104,7 +3102,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
                     SyncInfo = $"Resync part {pvm.PartNo}";
                     await pvm.EnsurePreselectIsNotNullAsync();
-                    await pvm.ResyncPartAsync((byte)pvm.PartNo);
+                    await pvm.ResyncPartAsync(pvm.PartNo);
                 }
         }
         finally
@@ -3127,7 +3125,7 @@ public partial class MainWindowViewModel : ViewModelBase
                     i++;
                     // Same reasoning as ResyncAllPartsAsync: an unopened part refreshes itself when
                     // opened. ResyncPartAsync below ignores every part except `part` anyway.
-                    if (!pvm.IsCommonTab && !pvm.WantsRefresh) continue;
+                    if (pvm is { IsCommonTab: false, WantsRefresh: false }) continue;
                     await pvm.EnsurePreselectIsNotNullAsync();
                     await pvm.ResyncPartAsync(part);
                 }
