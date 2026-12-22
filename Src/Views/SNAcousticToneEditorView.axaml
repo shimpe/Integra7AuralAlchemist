@@ -104,7 +104,13 @@
 
             <ContentControl Grid.Column="0" Content="{Binding NoteRail}" Margin="0,0,8,0"/>
             <TabControl Grid.Column="1">
-            <TabItem Header="Tone">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <PathIcon Width="14" Height="14" Data="M14,3 L14,16 C14,18 12,20 9,20 C7,20 5,19 5,17 C5,15 7,13 10,13 C11,13 12,13 13,14 L13,4 L22,2 L22,14 C22,16 20,18 17,18 C15,18 13,17 13,15 C13,13 15,11 18,11 C19,11 20,11 21,12 L21,3 Z" />
+                        <TextBlock Text="Tone" />
+                    </StackPanel>
+                </TabItem.Header>
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Spacing="6" Margin="0,0,0,8">
 
@@ -172,7 +178,13 @@
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="FX">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <PathIcon Width="14" Height="14" Data="M12,2 L14,9 L21,6 L17,13 L23,16 L15,17 L16,24 L11,18 L6,23 L8,16 L1,14 L8,11 L5,5 L12,8 Z" />
+                        <TextBlock Text="FX" />
+                    </StackPanel>
+                </TabItem.Header>
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                     <ContentControl Content="{Binding Mfx}" Margin="0,8,0,0"/>
                 </ScrollViewer>

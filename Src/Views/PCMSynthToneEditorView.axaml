@@ -254,7 +254,13 @@
             <!-- Right column: tab shell + Copy/Paste/Init -->
             <Grid Grid.Column="2" RowDefinitions="*,Auto">
                 <TabControl Grid.Row="0">
-                    <TabItem Header="Sound">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M2,15 C5,15 5,9 8,9 C11,9 11,17 14,17 C17,17 17,7 22,7" />
+                                <TextBlock Text="Sound" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel DataContext="{Binding SelectedPartial}" x:DataType="vm:PCMPartialViewModel"
                                         Spacing="6" Margin="0,0,0,8">
@@ -533,7 +539,13 @@
                             </StackPanel>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="Motion">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M3,7 L9,7 L9,4 L14,9 L9,14 L9,11 L3,11 Z M21,17 L15,17 L15,20 L10,15 L15,10 L15,13 L21,13 Z" />
+                                <TextBlock Text="Motion" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <StackPanel DataContext="{Binding SelectedPartial}" x:DataType="vm:PCMPartialViewModel"
                                         Spacing="6" Margin="0,0,0,8">
@@ -543,17 +555,35 @@
                             </StackPanel>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="Zones">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M3,3 L10,3 L10,10 L3,10 Z M14,3 L21,3 L21,10 L14,10 Z M3,14 L10,14 L10,21 L3,21 Z M14,14 L21,14 L21,21 L14,21 Z" />
+                                <TextBlock Text="Zones" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                             <ContentControl Content="{Binding Pmt}" Margin="0,8,0,0"/>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="FX">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M12,2 L14,9 L21,6 L17,13 L23,16 L15,17 L16,24 L11,18 L6,23 L8,16 L1,14 L8,11 L5,5 L12,8 Z" />
+                                <TextBlock Text="FX" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                             <ContentControl Content="{Binding Mfx}" Margin="0,8,0,0"/>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="Response">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M2,17 C6,17 6,7 10,7 C14,7 14,17 18,17 C20,17 21,14 22,12" />
+                                <TextBlock Text="Response" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <Border DataContext="{Binding SelectedPartial}" x:DataType="vm:PCMPartialViewModel"
                                     Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6"

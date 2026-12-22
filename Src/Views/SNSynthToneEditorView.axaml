@@ -237,7 +237,13 @@
             <!-- Right column: Sound / Motion sub-tabs; Copy/Paste/Init shared below. -->
             <Grid Grid.Column="2" RowDefinitions="*,Auto">
                 <TabControl Grid.Row="0">
-                    <TabItem Header="Sound">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M2,15 C5,15 5,9 8,9 C11,9 11,17 14,17 C17,17 17,7 22,7" />
+                                <TextBlock Text="Sound" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer Name="SoundScroll"
                                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                             <!-- MinHeight = viewport so the envelope row (*) fills a tall window. -->
@@ -507,7 +513,13 @@
                             </Grid>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="Motion">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M3,7 L9,7 L9,4 L14,9 L9,14 L9,11 L3,11 Z M21,17 L15,17 L15,20 L10,15 L15,10 L15,13 L21,13 Z" />
+                                <TextBlock Text="Motion" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
                             <StackPanel DataContext="{Binding SelectedPartial}" x:DataType="vm:SNSPartialViewModel"
                                         Spacing="6" Margin="0,0,0,8">
@@ -516,14 +528,26 @@
                             </StackPanel>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="FX">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M12,2 L14,9 L21,6 L17,13 L23,16 L15,17 L16,24 L11,18 L6,23 L8,16 L1,14 L8,11 L5,5 L12,8 Z" />
+                                <TextBlock Text="FX" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <!-- Horizontal-disabled so the MFX param WrapPanel grid wraps (vertical scroll)
                              instead of running off the right edge. -->
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                             <ContentControl Content="{Binding Mfx}" Margin="0,8,0,0"/>
                         </ScrollViewer>
                     </TabItem>
-                    <TabItem Header="Response">
+                    <TabItem>
+                        <TabItem.Header>
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Width="14" Height="14" Data="M2,17 C6,17 6,7 10,7 C14,7 14,17 18,17 C20,17 21,14 22,12" />
+                                <TextBlock Text="Response" />
+                            </StackPanel>
+                        </TabItem.Header>
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                             <Border DataContext="{Binding SelectedPartial}" x:DataType="vm:SNSPartialViewModel"
                                     Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6"

@@ -106,17 +106,35 @@
 
             <!-- Right: Drum / Comp-EQ / FX -->
             <TabControl Grid.Column="1">
-                <TabItem Header="Drum">
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                            <PathIcon Width="14" Height="14" Data="M4,9 L20,9 L20,20 L4,20 Z M8,9 L8,4 L16,4 L16,9 M8,13 L8,16 M12,13 L12,16 M16,13 L16,16" />
+                            <TextBlock Text="Drum" />
+                        </StackPanel>
+                    </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ContentControl Content="{Binding SelectedDrumEditor}" Margin="0,8,0,0"/>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="Comp-EQ">
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                            <PathIcon Width="14" Height="14" Data="M3,19 L3,13 L6,13 L6,19 Z M8,19 L8,7 L11,7 L11,19 Z M13,19 L13,10 L16,10 L16,19 Z M18,19 L18,4 L21,4 L21,19 Z" />
+                            <TextBlock Text="Comp-EQ" />
+                        </StackPanel>
+                    </TabItem.Header>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ContentControl Content="{Binding CompEq}" Margin="0,8,0,0"/>
                     </ScrollViewer>
                 </TabItem>
-                <TabItem Header="FX">
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                            <PathIcon Width="14" Height="14" Data="M12,2 L14,9 L21,6 L17,13 L23,16 L15,17 L16,24 L11,18 L6,23 L8,16 L1,14 L8,11 L5,5 L12,8 Z" />
+                            <TextBlock Text="FX" />
+                        </StackPanel>
+                    </TabItem.Header>
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                         <ContentControl Content="{Binding Mfx}" Margin="0,8,0,0"/>
                     </ScrollViewer>
