@@ -69,12 +69,14 @@ public class FilterProvider
         };
     }
 
-    public static Func<Integra7Preset, bool> PresetFilter(string text, int srx01, int srx02, int srx03, int srx04)
+    public static Func<Integra7Preset, bool> PresetFilter(string text, int srx01, int srx02, int srx03, int srx04,
+        bool includeUnloadedSrx = false)
     {
         return preset =>
         {
             IEnumerable<string> textParts = Regex.Split(text, @"\s+").Where(s => s != string.Empty);
             return (preset.ToneBankStr == "PRST" ||
+                    (includeUnloadedSrx && preset.ToneBankStr.StartsWith("SRX", StringComparison.OrdinalIgnoreCase)) ||
                     SrxToStr(srx01).Contains(preset.ToneBankStr) ||
                     SrxToStr(srx02).Contains(preset.ToneBankStr) ||
                     SrxToStr(srx03).Contains(preset.ToneBankStr) ||

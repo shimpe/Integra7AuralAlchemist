@@ -235,6 +235,7 @@ public partial class PartViewModel : ViewModelBase
     [Reactive] private string _searchTextPCMSynthTonePMT = "";
 
     [Reactive] private string _searchTextPreset = "";
+    [Reactive] private bool _showUnloadedSrxPresets;
 
     [Reactive] private string _searchTextSetup = "";
 
@@ -319,7 +320,8 @@ public partial class PartViewModel : ViewModelBase
                     x => x._mwvm.SrxSlot1,
                     x => x._mwvm.SrxSlot2,
                     x => x._mwvm.SrxSlot3,
-                    x => x._mwvm.SrxSlot4)
+                    x => x._mwvm.SrxSlot4,
+                    x => x.ShowUnloadedSrxPresets)
                 .Throttle(TimeSpan.FromMilliseconds(Constants.THROTTLE))
                 .DistinctUntilChanged()
                 .Select(properties =>
@@ -329,7 +331,8 @@ public partial class PartViewModel : ViewModelBase
                         properties.Property2,
                         properties.Property3,
                         properties.Property4,
-                        properties.Property5);
+                        properties.Property5,
+                        properties.Property6);
                 });
             var parFilterStudioSetMidiParameters = this.WhenAnyValue(x => x.SearchTextStudioSetMidi)
                 .Throttle(TimeSpan.FromMilliseconds(Constants.THROTTLE))

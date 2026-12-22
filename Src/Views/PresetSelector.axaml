@@ -16,7 +16,7 @@
          the available space and the TreeDataGrid's own scrollbars engage when rows overflow. -->
     <Grid Margin="10" RowDefinitions="Auto,*" RowSpacing="10" MinWidth="280">
 
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
             <Border Background="{StaticResource SnCardBackgroundBrush}"
                     BorderBrush="{StaticResource SnStatusBarBorderBrush}"
                     BorderThickness="1"
@@ -35,7 +35,12 @@
                              Text="{Binding #PresetSelectorControl.SearchText}" />
                 </Grid>
             </Border>
-            <Border Grid.Column="1"
+            <CheckBox Grid.Column="1"
+                      Content="Show unloaded SRX"
+                      IsChecked="{Binding #PresetSelectorControl.ShowUnloadedSrxPresets, Mode=TwoWay}"
+                      ToolTip.Tip="Include presets from SRX banks that are not currently loaded."
+                      VerticalAlignment="Center" />
+            <Border Grid.Column="2"
                     Background="{StaticResource SnCardBackgroundBrush}"
                     BorderBrush="{StaticResource SnStatusBarBorderBrush}"
                     BorderThickness="1"
@@ -61,6 +66,9 @@
                           VerticalAlignment="Stretch"
                           SelectionChanged="PresetTreeDataGrid_SelectionChanged">
                 <TreeDataGrid.Styles>
+                    <Style Selector="Border.unloadedSrx, Grid.unloadedSrx, TextBlock.unloadedSrx">
+                        <Setter Property="Opacity" Value="0.55" />
+                    </Style>
                     <Style Selector="primitives|TreeDataGridRow">
                         <Setter Property="MinHeight" Value="36" />
                         <Setter Property="BorderBrush" Value="{StaticResource SnStatusBarBorderBrush}" />
@@ -92,7 +100,8 @@
                             <Border Background="{StaticResource PresetKindBadgeBackgroundBrush}"
                                     CornerRadius="8"
                                     Padding="8,3"
-                                    HorizontalAlignment="Left">
+                                    HorizontalAlignment="Left"
+                                    Classes.unloadedSrx="{Binding IsUnloadedSrx}">
                                 <TextBlock Text="{Binding InternalUserDefinedStr}"
                                            Foreground="{StaticResource PresetKindBadgeForegroundBrush}"
                                            FontSize="11"
@@ -107,6 +116,7 @@
                             <Grid ColumnDefinitions="Auto,*"
                                   ColumnSpacing="5"
                                   VerticalAlignment="Center"
+                                  Classes.unloadedSrx="{Binding IsUnloadedSrx}"
                                   ToolTip.Tip="{Binding ToneTypeDescription}">
                                 <TextBlock Text="{Binding ToneTypeIcon}"
                                            FontSize="14"
@@ -126,16 +136,23 @@
                         </DataTemplate>
                     </TreeDataGridTemplateColumn.CellTemplate>
                 </TreeDataGridTemplateColumn>
-                <TreeDataGridTextColumn Header="Tone Bank"
-                                        Binding="{Binding ToneBankStr}"
-                                        Width="110"
-                                        x:DataType="data:Integra7Preset" />
+                <TreeDataGridTemplateColumn Header="Tone Bank" Width="110">
+                    <TreeDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Integra7Preset">
+                            <Border Classes.unloadedSrx="{Binding IsUnloadedSrx}">
+                                <TextBlock Text="{Binding ToneBankStr}"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                        </DataTemplate>
+                    </TreeDataGridTemplateColumn.CellTemplate>
+                </TreeDataGridTemplateColumn>
                 <TreeDataGridTemplateColumn Header="Tone Name" Width="2*">
                     <TreeDataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="data:Integra7Preset">
                             <TextBlock Text="{Binding Name}"
                                        FontSize="14"
                                        FontWeight="SemiBold"
+                                       Classes.unloadedSrx="{Binding IsUnloadedSrx}"
                                        VerticalAlignment="Center"
                                        TextTrimming="CharacterEllipsis" />
                         </DataTemplate>
@@ -148,6 +165,7 @@
                                     Padding="6,3"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
+                                    Classes.unloadedSrx="{Binding IsUnloadedSrx}"
                                     ToolTip.Tip="{Binding CategoryStr}">
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
                                     <TextBlock Text="{Binding CategoryIcon}"

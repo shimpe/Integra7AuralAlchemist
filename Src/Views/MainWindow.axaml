@@ -585,6 +585,7 @@
                                                  the change itself starts. -->
                                             <local:PresetSelector SearchText="{Binding SearchTextPreset, Mode=TwoWay}"
                                                                   Presets="{Binding Presets}"
+                                                                  ShowUnloadedSrxPresets="{Binding ShowUnloadedSrxPresets, Mode=TwoWay}"
                                                                   SelectedPreset="{Binding SelectedPreset, Mode=TwoWay}"
                                                                   Width="656"
                                                                   VerticalAlignment="Stretch"

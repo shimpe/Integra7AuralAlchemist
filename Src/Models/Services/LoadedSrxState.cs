@@ -16,6 +16,9 @@ public sealed class LoadedSrxState
     /// <summary>The loaded SRX board numbers (1..12), distinct. Empty when none loaded.</summary>
     public IReadOnlyCollection<int> Boards => _boards;
 
+    /// <summary>Whether the given SRX board number (1..12) is loaded.</summary>
+    public bool IsBoardLoaded(int board) => Array.IndexOf(_boards, board) >= 0;
+
     /// <summary>The loaded ExSN board numbers (1..6, from slot values 13..18), distinct. The SN-Acoustic
     /// catalog only references ExSN1..5.</summary>
     public IReadOnlyCollection<int> ExSnBoards => _exSnBoards;

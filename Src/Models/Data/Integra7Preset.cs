@@ -215,6 +215,14 @@ public class Integra7Preset : INotifyPropertyChanged
     private EnumToneBank _toneBank { get; set; }
     private string _toneBankStr { get; }
     public string ToneBankStr => _toneBankStr;
+    public bool IsUnloadedSrx =>
+        _toneBankStr.StartsWith("SRX", StringComparison.OrdinalIgnoreCase) &&
+        int.TryParse(_toneBankStr.AsSpan(3), out var board) &&
+        !LoadedSrxState.Default.IsBoardLoaded(board);
+
+    internal void NotifyLoadedSrxStateChanged() =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsUnloadedSrx)));
+
     private int _number { get; set; }
     private string _name { get; set; }
 

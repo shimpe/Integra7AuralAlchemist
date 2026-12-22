@@ -5,6 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Integra7AuralAlchemist.Models.Data;
+using Integra7AuralAlchemist.Models.Services;
 
 namespace Integra7AuralAlchemist.Views;
 
@@ -13,6 +14,9 @@ public partial class PresetSelector : UserControl
     // add an argument "SearchText" to the user control
     public static readonly StyledProperty<string> SearchTextProperty =
         AvaloniaProperty.Register<PresetSelector, string>(nameof(SearchText));
+
+    public static readonly StyledProperty<bool> ShowUnloadedSrxPresetsProperty =
+        AvaloniaProperty.Register<PresetSelector, bool>(nameof(ShowUnloadedSrxPresets));
 
     // add an argument "Presets" to the user control
     public static readonly StyledProperty<ReadOnlyObservableCollection<Integra7Preset>> PresetsProperty =
@@ -35,6 +39,7 @@ public partial class PresetSelector : UserControl
 
         ConfigureStringSort((TreeDataGridTemplateColumn)columns[0], preset => preset?.InternalUserDefinedStr);
         ConfigureStringSort((TreeDataGridTemplateColumn)columns[1], preset => preset?.ToneTypeStr);
+        ConfigureStringSort((TreeDataGridTemplateColumn)columns[2], preset => preset?.ToneBankStr);
         ConfigureStringSort((TreeDataGridTemplateColumn)columns[3], preset => preset?.Name);
         ConfigureStringSort((TreeDataGridTemplateColumn)columns[4], preset => preset?.CategoryStr);
     }
@@ -51,6 +56,12 @@ public partial class PresetSelector : UserControl
     {
         get => GetValue(SearchTextProperty);
         set => SetValue(SearchTextProperty, value);
+    }
+
+    public bool ShowUnloadedSrxPresets
+    {
+        get => GetValue(ShowUnloadedSrxPresetsProperty);
+        set => SetValue(ShowUnloadedSrxPresetsProperty, value);
     }
 
     public ReadOnlyObservableCollection<Integra7Preset> Presets
@@ -104,8 +115,27 @@ public partial class PresetSelector : UserControl
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
+        LoadedSrxState.Default.Changed += LoadedSrxState_Changed;
+        RefreshPresetLoadedState();
         // The template may only be realized after the bindings have already delivered their values.
         ScrollToSelected();
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        LoadedSrxState.Default.Changed -= LoadedSrxState_Changed;
+        base.OnDetachedFromVisualTree(e);
+    }
+
+    private void LoadedSrxState_Changed()
+    {
+        Dispatcher.UIThread.Post(RefreshPresetLoadedState);
+    }
+
+    private void RefreshPresetLoadedState()
+    {
+        if (Presets is not { } presets) return;
+        foreach (var preset in presets) preset.NotifyLoadedSrxStateChanged();
     }
 
     private void ScrollToSelected()
