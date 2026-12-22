@@ -94,9 +94,9 @@ public partial class PresetSelector : UserControl
         {
             var selected = SelectedPreset;
             var presets = Presets;
-            // Scroll by identity, never by index: the list is filtered (search text, unloaded SRX banks)
-            // and re-sorted, so row indices are not stable. The selection can also be filtered out of the
-            // visible list entirely while remaining the selected preset — nothing to scroll to then.
+            // Resolve by identity rather than retaining a previously displayed index: the list is filtered
+            // (search text, unloaded SRX banks) and re-sorted. The selection can also be filtered out of
+            // the visible list entirely while remaining the selected preset — nothing to scroll to then.
             var selection = PresetTreeDataGrid.RowSelection;
             if (selected is null || presets is null || !presets.Contains(selected))
             {
@@ -106,8 +106,12 @@ public partial class PresetSelector : UserControl
 
             var index = presets.IndexOf(selected);
             if (index < 0) return;
+            // Header sorting changes row order without changing the preset collection's model index.
+            var rowIndex = PresetTreeDataGrid.Source?.Rows.ModelIndexToRowIndex(new IndexPath(index)) ?? -1;
+            if (rowIndex < 0) return;
+            // Selection is keyed by source-data index; scrolling is keyed by displayed-row index.
             selection?.Select(index);
-            PresetTreeDataGrid.RowsPresenter?.BringIntoView(index);
+            PresetTreeDataGrid.RowsPresenter?.BringIntoView(rowIndex);
         }, DispatcherPriority.Loaded);
     }
 }
