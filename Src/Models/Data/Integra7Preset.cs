@@ -193,6 +193,25 @@ public class Integra7Preset : INotifyPropertyChanged
     private EnumToneType _toneType { get; set; }
     private string _toneTypeStr { get; }
     public string ToneTypeStr => _toneTypeStr;
+    public bool ToneTypeUsesEnvelopeIcon => _toneType == EnumToneType.SuperNaturalSynth;
+    public string ToneTypeIcon => _toneType switch
+    {
+        EnumToneType.SuperNaturalAcoustic => "🪕",
+        EnumToneType.SuperNaturalSynth => string.Empty,
+        EnumToneType.SuperNaturalDrums => "🥁",
+        EnumToneType.PCMSynth => "🎹",
+        EnumToneType.PCMDrums => "🪘",
+        _ => string.Empty
+    };
+    public string ToneTypeDescription => _toneType switch
+    {
+        EnumToneType.SuperNaturalAcoustic => "Supernatural acoustic",
+        EnumToneType.SuperNaturalSynth => "Supernatural synth",
+        EnumToneType.SuperNaturalDrums => "Supernatural drums",
+        EnumToneType.PCMSynth => "PCM synth",
+        EnumToneType.PCMDrums => "PCM drums",
+        _ => _toneTypeStr
+    };
     private EnumToneBank _toneBank { get; set; }
     private string _toneBankStr { get; }
     public string ToneBankStr => _toneBankStr;
@@ -221,6 +240,45 @@ public class Integra7Preset : INotifyPropertyChanged
     private EnumCategory _category { get; set; }
     private string _categoryStr { get; }
     public string CategoryStr => _categoryStr;
+    public bool CategoryUsesClarinetIcon => _category == EnumCategory.Wind;
+    public string CategoryIcon => _category switch
+    {
+        EnumCategory.AcPiano => "🎹",
+        EnumCategory.OtherKeyboards => "🎛️",
+        EnumCategory.Organ => "⛪",
+        EnumCategory.EGuitar => "🎸",
+        EnumCategory.DistGuitar => "⚡",
+        EnumCategory.AcBass => "🪉",
+        EnumCategory.EBass => "🎚️",
+        EnumCategory.AcGuitar => "🪕",
+        EnumCategory.AccordionHarmonica => "🪗",
+        EnumCategory.BellMallet => "🔔",
+        EnumCategory.Percussion => "🪘",
+        EnumCategory.PluckedStroke => "🪇",
+        EnumCategory.Strings => "🎻",
+        EnumCategory.VoxChoir => "🎤",
+        EnumCategory.Brass => "🎺",
+        EnumCategory.Sax => "🎷",
+        EnumCategory.Wind => string.Empty,
+        EnumCategory.Flute => "🪈",
+        EnumCategory.SynthPadStrings => "☁️",
+        EnumCategory.Pulsating => "💓",
+        EnumCategory.SynthBrass => "📯",
+        EnumCategory.SynthPolyKey => "🔑",
+        EnumCategory.SynthBellPad => "🛎️",
+        EnumCategory.SynthSeqPop => "🎶",
+        EnumCategory.SynthBass => "〰️",
+        EnumCategory.SynthLead => "🎵",
+        EnumCategory.FX => "✨",
+        EnumCategory.EPiano => "🔌",
+        EnumCategory.Hit => "💥",
+        EnumCategory.Drums => "🥁",
+        EnumCategory.BeatGroove => "💿",
+        EnumCategory.Recorder => "📼",
+        EnumCategory.SoundFX => "🌀",
+        EnumCategory.Phrase => "📝",
+        _ => string.Empty
+    };
     public int Msb => _msb;
     public int Lsb => _lsb;
     public int Pc => _pc;

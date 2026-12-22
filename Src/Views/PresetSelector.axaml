@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:data="using:Integra7AuralAlchemist.Models.Data"
+             xmlns:primitives="using:Avalonia.Controls.Primitives"
              mc:Ignorable="d"
              d:DesignWidth="800"
              d:DesignHeight="800"
@@ -11,40 +12,169 @@
              x:DataType="vm:MainWindowViewModel"
              x:Name="PresetSelectorControl">
 
-    <!-- Fill the available space (no fixed heights) so the TreeDataGrid's own scrollbars engage:
-         vertical when the rows overflow a short window, horizontal when the columns overflow a
-         narrow one. The host (MainWindow) bounds the width via MaxWidth. -->
+    <!-- Fill the host-supplied width (no fixed heights) so the star-sized Tone Name column can use
+         the available space and the TreeDataGrid's own scrollbars engage when rows overflow. -->
     <Grid Margin="10" RowDefinitions="Auto,*" RowSpacing="10" MinWidth="280">
 
-        <TextBox Grid.Row="0"
-                 PlaceholderText="Filter Presets..."
-                 Background="#3c4043"
-                 HorizontalAlignment="Stretch"
-                 Text="{Binding #PresetSelectorControl.SearchText}" />
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Border Background="{StaticResource SnCardBackgroundBrush}"
+                    BorderBrush="{StaticResource SnStatusBarBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Padding="10,2">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <TextBlock Text="⌕"
+                               FontSize="20"
+                               Foreground="{StaticResource SnMutedTextBrush}"
+                               VerticalAlignment="Center" />
+                    <TextBox Grid.Column="1"
+                             PlaceholderText="Filter presets by name, type, or category..."
+                             Background="Transparent"
+                             BorderThickness="0"
+                             HorizontalAlignment="Stretch"
+                             Text="{Binding #PresetSelectorControl.SearchText}" />
+                </Grid>
+            </Border>
+            <Border Grid.Column="1"
+                    Background="{StaticResource SnCardBackgroundBrush}"
+                    BorderBrush="{StaticResource SnStatusBarBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Padding="12,8">
+                <TextBlock Text="{Binding #PresetSelectorControl.Presets.Count, StringFormat='{}{0} presets'}"
+                           Foreground="{StaticResource SnMutedTextBrush}"
+                           FontSize="12"
+                           VerticalAlignment="Center" />
+            </Border>
+        </Grid>
 
-        <TreeDataGrid Grid.Row="1"
-                      Name="PresetTreeDataGrid"
-                      SelectionMode="Row"
-                      ItemsSource="{Binding #PresetSelectorControl.Presets}"
-                      HorizontalAlignment="Stretch"
-                      VerticalAlignment="Stretch"
-                      SelectionChanged="PresetTreeDataGrid_SelectionChanged">
-            <TreeDataGridTextColumn Header="Kind"
-                                    Binding="{Binding InternalUserDefinedStr}"
-                                    x:DataType="data:Integra7Preset" />
-            <TreeDataGridTextColumn Header="Tone Type"
-                                    Binding="{Binding ToneTypeStr}"
-                                    x:DataType="data:Integra7Preset" />
-            <TreeDataGridTextColumn Header="Tone Bank"
-                                    Binding="{Binding ToneBankStr}"
-                                    x:DataType="data:Integra7Preset" />
-            <TreeDataGridTextColumn Header="Tone Name"
-                                    Binding="{Binding Name}"
-                                    x:DataType="data:Integra7Preset" />
-            <TreeDataGridTextColumn Header="Category"
-                                    Binding="{Binding CategoryStr}"
-                                    x:DataType="data:Integra7Preset" />
-        </TreeDataGrid>
+        <Border Grid.Row="1"
+                Background="{StaticResource SnCardBackgroundBrush}"
+                BorderBrush="{StaticResource SnStatusBarBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="5">
+            <TreeDataGrid Name="PresetTreeDataGrid"
+                          SelectionMode="Row"
+                          ItemsSource="{Binding #PresetSelectorControl.Presets}"
+                          Background="Transparent"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          SelectionChanged="PresetTreeDataGrid_SelectionChanged">
+                <TreeDataGrid.Styles>
+                    <Style Selector="primitives|TreeDataGridRow">
+                        <Setter Property="MinHeight" Value="36" />
+                        <Setter Property="BorderBrush" Value="{StaticResource SnStatusBarBorderBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                    </Style>
+                    <Style Selector="primitives|TreeDataGridRow:nth-child(even)">
+                        <Setter Property="Background" Value="{StaticResource PresetGridAltRowBrush}" />
+                    </Style>
+                    <Style Selector="primitives|TreeDataGridRow:selected">
+                        <Setter Property="Background" Value="{StaticResource SnCardSelectedBackgroundBrush}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource SnCardSelectedBorderBrush}" />
+                    </Style>
+                    <Style Selector="primitives|TreeDataGridCell">
+                        <Setter Property="BorderBrush" Value="{StaticResource SnStatusBarBorderBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,1,0" />
+                    </Style>
+                    <Style Selector="primitives|TreeDataGridColumnHeader">
+                        <Setter Property="Background" Value="{StaticResource PresetGridHeaderBrush}" />
+                        <Setter Property="Foreground" Value="White" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="MinHeight" Value="38" />
+                        <Setter Property="BorderBrush" Value="{StaticResource SnStatusBarBorderBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,1,1" />
+                    </Style>
+                </TreeDataGrid.Styles>
+                <TreeDataGridTemplateColumn Header="Kind" Width="82">
+                    <TreeDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Integra7Preset">
+                            <Border Background="{StaticResource PresetKindBadgeBackgroundBrush}"
+                                    CornerRadius="8"
+                                    Padding="8,3"
+                                    HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding InternalUserDefinedStr}"
+                                           Foreground="{StaticResource PresetKindBadgeForegroundBrush}"
+                                           FontSize="11"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                        </DataTemplate>
+                    </TreeDataGridTemplateColumn.CellTemplate>
+                </TreeDataGridTemplateColumn>
+                <TreeDataGridTemplateColumn Header="Tone Type" Width="120">
+                    <TreeDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Integra7Preset">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="5"
+                                  VerticalAlignment="Center"
+                                  ToolTip.Tip="{Binding ToneTypeDescription}">
+                                <TextBlock Text="{Binding ToneTypeIcon}"
+                                           FontSize="14"
+                                           VerticalAlignment="Center" />
+                                <Path Data="M 1,16 C 3,16 5,4 8,3 C 10,3 10,8 13,9 L 17,9 C 19,9 20,14 23,16"
+                                      Width="24"
+                                      Height="18"
+                                      Stroke="{StaticResource SnMutedTextBrush}"
+                                      StrokeThickness="1.8"
+                                      StrokeLineCap="Round"
+                                      IsVisible="{Binding ToneTypeUsesEnvelopeIcon}"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding ToneTypeStr}"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </TreeDataGridTemplateColumn.CellTemplate>
+                </TreeDataGridTemplateColumn>
+                <TreeDataGridTextColumn Header="Tone Bank"
+                                        Binding="{Binding ToneBankStr}"
+                                        Width="110"
+                                        x:DataType="data:Integra7Preset" />
+                <TreeDataGridTemplateColumn Header="Tone Name" Width="2*">
+                    <TreeDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Integra7Preset">
+                            <TextBlock Text="{Binding Name}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                        </DataTemplate>
+                    </TreeDataGridTemplateColumn.CellTemplate>
+                </TreeDataGridTemplateColumn>
+                <TreeDataGridTemplateColumn Header="Category" Width="150">
+                    <TreeDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="data:Integra7Preset">
+                            <Border Background="{StaticResource PresetCategoryBadgeBackgroundBrush}"
+                                    Padding="6,3"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    ToolTip.Tip="{Binding CategoryStr}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="5">
+                                    <TextBlock Text="{Binding CategoryIcon}"
+                                               FontSize="12"
+                                               VerticalAlignment="Center" />
+                                    <Path Data="M 5,1 L 7,1 L 8,4 L 11,13 C 11.5,15 13,16 16,18 L 7,19 C 8.5,16 9,14.5 8.5,13 L 6,4 Z M 7.5,2 L 9,1 M 8.5,6 L 11.5,5 M 9.5,9 L 12.5,8 M 10.5,12 L 13.5,11 M 7.5,7 L 5,7.5 M 8,10 L 5.5,10.5 M 9,13 L 6.5,13.5"
+                                          Grid.Column="0"
+                                          Width="16"
+                                          Height="20"
+                                          Stroke="{StaticResource PresetCategoryBadgeForegroundBrush}"
+                                          StrokeThickness="1.4"
+                                          StrokeLineCap="Round"
+                                          IsVisible="{Binding CategoryUsesClarinetIcon}"
+                                          VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding CategoryStr}"
+                                               Foreground="{StaticResource PresetCategoryBadgeForegroundBrush}"
+                                               FontSize="11"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </TreeDataGridTemplateColumn.CellTemplate>
+                </TreeDataGridTemplateColumn>
+            </TreeDataGrid>
+        </Border>
     </Grid>
 
 </UserControl>

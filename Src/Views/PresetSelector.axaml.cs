@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using Avalonia;
@@ -24,6 +25,26 @@ public partial class PresetSelector : UserControl
     public PresetSelector()
     {
         InitializeComponent();
+        ConfigureTemplateColumnSorting();
+    }
+
+    private void ConfigureTemplateColumnSorting()
+    {
+        var columns = PresetTreeDataGrid.Columns;
+        if (columns is null || columns.Count < 5) return;
+
+        ConfigureStringSort((TreeDataGridTemplateColumn)columns[0], preset => preset?.InternalUserDefinedStr);
+        ConfigureStringSort((TreeDataGridTemplateColumn)columns[1], preset => preset?.ToneTypeStr);
+        ConfigureStringSort((TreeDataGridTemplateColumn)columns[3], preset => preset?.Name);
+        ConfigureStringSort((TreeDataGridTemplateColumn)columns[4], preset => preset?.CategoryStr);
+    }
+
+    private static void ConfigureStringSort(TreeDataGridTemplateColumn column, Func<Integra7Preset?, string?> valueSelector)
+    {
+        column.CompareAscending = (left, right) =>
+            StringComparer.CurrentCultureIgnoreCase.Compare(valueSelector(left as Integra7Preset), valueSelector(right as Integra7Preset));
+        column.CompareDescending = (left, right) =>
+            StringComparer.CurrentCultureIgnoreCase.Compare(valueSelector(right as Integra7Preset), valueSelector(left as Integra7Preset));
     }
 
     public string SearchText
