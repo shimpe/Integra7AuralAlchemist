@@ -195,7 +195,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Add to Library
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M3,4 L10,4 L10,20 L3,20 Z M12,4 L19,4 L19,20 L12,20 Z M6,8 L7,8 L7,16 L6,16 Z M15,8 L16,8 L16,16 L15,16 Z M21,10 L21,14 L23,14 L23,16 L21,16 L21,18 L19,18 L19,16 L17,16 L17,14 L19,14 L19,12 L21,12 Z" />
+                                    <TextBlock Text="Add to Library" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding ExportStudioSetAsync}"
                                     ToolTip.Tip="Read the Studio Set currently in the instrument and write it to a file anywhere you like, outside the library.">
@@ -207,7 +211,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Export…
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M4,16 L4,20 L20,20 L20,16 L22,16 L22,22 L2,22 L2,16 Z M11,14 L13,14 L13,5 L17,9 L18,8 L12,2 L6,8 L7,9 L11,5 Z" />
+                                    <TextBlock Text="Export…" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding LoadStudioSetAsync}"
                                     ToolTip.Tip="Write a saved Studio Set back into the instrument. This overwrites the Studio Set currently loaded there, including any edits you have not saved.">
@@ -219,7 +227,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Load…
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M4,16 L4,20 L20,20 L20,16 L22,16 L22,22 L2,22 L2,16 Z M11,2 L13,2 L13,13 L17,9 L18,10 L12,17 L6,10 L7,9 L11,13 Z" />
+                                    <TextBlock Text="Load…" />
+                                </StackPanel>
                             </Button>
                         </WrapPanel>
                         <TextBlock Grid.Row="1" Grid.Column="0"
@@ -240,7 +252,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Add to Library
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M3,4 L10,4 L10,20 L3,20 Z M12,4 L19,4 L19,20 L12,20 Z M6,8 L7,8 L7,16 L6,16 Z M15,8 L16,8 L16,16 L15,16 Z M21,10 L21,14 L23,14 L23,16 L21,16 L21,18 L19,18 L19,16 L17,16 L17,14 L19,14 L19,12 L21,12 Z" />
+                                    <TextBlock Text="Add to Library" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding ExportToneAsync}"
                                     ToolTip.Tip="Read the tone currently loaded into the selected part and write it to a file anywhere you like, outside the library.">
@@ -253,7 +269,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Export…
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M4,16 L4,20 L20,20 L20,16 L22,16 L22,22 L2,22 L2,16 Z M11,14 L13,14 L13,5 L17,9 L18,8 L12,2 L6,8 L7,9 L11,5 Z" />
+                                    <TextBlock Text="Export…" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding LoadToneAsync}"
                                     ToolTip.Tip="Write a saved tone into the selected part. This overwrites the tone currently in that part, including any edits you have not saved, and the part must already hold a tone of the same kind — select a preset of that kind on it first.">
@@ -266,7 +286,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Load…
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M4,16 L4,20 L20,20 L20,16 L22,16 L22,22 L2,22 L2,16 Z M11,2 L13,2 L13,13 L17,9 L18,10 L12,17 L6,10 L7,9 L11,13 Z" />
+                                    <TextBlock Text="Load…" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding SaveUserTone}"
                                     ToolTip.Tip="Write the tone in the selected part into the instrument's own user memory, over a user slot you pick — not a file, and not the library. The instrument keeps tone names to 12 characters, so a longer one is cut to fit.">
@@ -279,7 +303,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Save to User Memory
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M4,2 L16,2 L21,7 L21,22 L4,22 Z M7,4 L7,10 L17,10 L17,4 Z M7,14 L7,19 L18,19 L18,14 Z" />
+                                    <TextBlock Text="Save to User Memory" />
+                                </StackPanel>
                             </Button>
                             <!-- The rule and Init are one child of the WrapPanel, so that they wrap
                                  together. Left to itself the rule is a child like any other and the row
@@ -305,7 +333,11 @@
                                             </MultiBinding.Bindings>
                                         </MultiBinding>
                                     </Button.IsEnabled>
-                                    Init
+                                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                        <PathIcon Width="14" Height="14"
+                                                  Data="M12,3 A9,9 0 1 1 4,8 L6,9 A7,7 0 1 0 12,5 Z M3,3 L8,4 L5,8 Z" />
+                                        <TextBlock Text="Init" />
+                                    </StackPanel>
                                 </Button>
                             </StackPanel>
                             <Button Command="{Binding CopyToneAsync}"
@@ -319,7 +351,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Copy
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M8,3 L21,3 L21,18 L8,18 Z M4,7 L6,7 L6,20 L17,20 L17,22 L4,22 Z" />
+                                    <TextBlock Text="Copy" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding PasteToneAsync}"
                                     ToolTip.Tip="Write the copied tone into the selected part. The part must already hold a tone of the same kind. This cannot be undone.">
@@ -333,7 +369,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Paste
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M8,3 L10,3 L10,2 L15,2 L15,3 L17,3 L17,6 L8,6 Z M6,5 L7,5 L7,8 L18,8 L18,5 L19,5 L19,22 L6,22 Z M9,12 L16,12 L16,14 L9,14 Z M9,16 L16,16 L16,18 L9,18 Z" />
+                                    <TextBlock Text="Paste" />
+                                </StackPanel>
                             </Button>
                             <Button Command="{Binding RandomiseToneAsync}"
                                     ToolTip.Tip="Vary the tone in the selected part. You choose which groups of parameters move and how far from their current values; everything else is left alone. One press of Undo takes it all back.">
@@ -346,7 +386,11 @@
                                         </MultiBinding.Bindings>
                                     </MultiBinding>
                                 </Button.IsEnabled>
-                                Randomise…
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              Data="M3,5 L9,5 L21,17 L21,14 L23,14 L23,20 L17,20 L17,18 L20,18 L8,7 L3,7 Z M17,5 L23,5 L23,11 L21,11 L21,8 L18,8 L14,12 L13,11 Z M4,16 C4,14.9 4.9,14 6,14 C7.1,14 8,14.9 8,16 C8,17.1 7.1,18 6,18 C4.9,18 4,17.1 4,16 Z" />
+                                    <TextBlock Text="Randomise…" />
+                                </StackPanel>
                             </Button>
                         </WrapPanel>
                     </Grid>
@@ -357,9 +401,16 @@
                                 ItemsSource="{Binding PartViewModels}"
                                 SelectedIndex="{Binding CurrentPartSelection, Mode=TwoWay}">
                         <TabControl.ItemTemplate>
-                            <!-- this is the header template -->
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Header}" />
+                            <DataTemplate DataType="vm:PartViewModel">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <PathIcon Width="14" Height="14"
+                                              IsVisible="{Binding IsCommonTab}"
+                                              Data="M3,5 L21,5 L21,7 L3,7 Z M3,11 L21,11 L21,13 L3,13 Z M3,17 L21,17 L21,19 L3,19 Z M7,3 L9,3 L9,9 L7,9 Z M15,9 L17,9 L17,15 L15,15 Z M10,15 L12,15 L12,21 L10,21 Z" />
+                                    <PathIcon Width="14" Height="14"
+                                              IsVisible="{Binding IsPartTab}"
+                                              Data="M3,5 L21,5 L21,19 L3,19 Z M6,8 L9,8 L9,16 L6,16 Z M11,8 L14,8 L14,16 L11,16 Z M16,8 L19,8 L19,16 L16,16 Z" />
+                                    <TextBlock Text="{Binding Header}" />
+                                </StackPanel>
                             </DataTemplate>
                         </TabControl.ItemTemplate>
                         <TabControl.ContentTemplate>
