@@ -29,28 +29,23 @@ public partial class PresetSelector : UserControl
     public PresetSelector()
     {
         InitializeComponent();
-        ConfigureTemplateColumnSorting();
     }
 
-    private void ConfigureTemplateColumnSorting()
-    {
-        var columns = PresetTreeDataGrid.Columns;
-        if (columns is null || columns.Count < 5) return;
+    public static Comparison<object> KindSortAscending => CreateStringComparison(preset => preset?.InternalUserDefinedStr);
+    public static Comparison<object> KindSortDescending => CreateStringComparison(preset => preset?.InternalUserDefinedStr, true);
+    public static Comparison<object> ToneTypeSortAscending => CreateStringComparison(preset => preset?.ToneTypeStr);
+    public static Comparison<object> ToneTypeSortDescending => CreateStringComparison(preset => preset?.ToneTypeStr, true);
+    public static Comparison<object> ToneBankSortAscending => CreateStringComparison(preset => preset?.ToneBankStr);
+    public static Comparison<object> ToneBankSortDescending => CreateStringComparison(preset => preset?.ToneBankStr, true);
+    public static Comparison<object> ToneNameSortAscending => CreateStringComparison(preset => preset?.Name);
+    public static Comparison<object> ToneNameSortDescending => CreateStringComparison(preset => preset?.Name, true);
+    public static Comparison<object> CategorySortAscending => CreateStringComparison(preset => preset?.CategoryStr);
+    public static Comparison<object> CategorySortDescending => CreateStringComparison(preset => preset?.CategoryStr, true);
 
-        ConfigureStringSort((TreeDataGridTemplateColumn)columns[0], preset => preset?.InternalUserDefinedStr);
-        ConfigureStringSort((TreeDataGridTemplateColumn)columns[1], preset => preset?.ToneTypeStr);
-        ConfigureStringSort((TreeDataGridTemplateColumn)columns[2], preset => preset?.ToneBankStr);
-        ConfigureStringSort((TreeDataGridTemplateColumn)columns[3], preset => preset?.Name);
-        ConfigureStringSort((TreeDataGridTemplateColumn)columns[4], preset => preset?.CategoryStr);
-    }
-
-    private static void ConfigureStringSort(TreeDataGridTemplateColumn column, Func<Integra7Preset?, string?> valueSelector)
-    {
-        column.CompareAscending = (left, right) =>
-            StringComparer.CurrentCultureIgnoreCase.Compare(valueSelector(left as Integra7Preset), valueSelector(right as Integra7Preset));
-        column.CompareDescending = (left, right) =>
-            StringComparer.CurrentCultureIgnoreCase.Compare(valueSelector(right as Integra7Preset), valueSelector(left as Integra7Preset));
-    }
+    private static Comparison<object> CreateStringComparison(Func<Integra7Preset?, string?> valueSelector, bool descending = false) =>
+        (left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(
+            valueSelector((descending ? right : left) as Integra7Preset),
+            valueSelector((descending ? left : right) as Integra7Preset));
 
     public string SearchText
     {
