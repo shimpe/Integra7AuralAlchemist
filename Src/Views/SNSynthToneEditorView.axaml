@@ -112,19 +112,9 @@
         </Border>
 
         <!-- ===== Rack + Selected partial ===== -->
-        <!-- Scrolls sideways when the window is too narrow for the rack, the partial list and a
-             usable parameter editor. MinWidth keeps the grid filling the window while it fits, so the
-             star column still stretches and no bar appears; below that the grid keeps its natural
-             width and scrolls, instead of squeezing the editor down to nothing. -->
-        <ScrollViewer Grid.Row="1" x:Name="RackScroll" HorizontalScrollBarVisibility="Auto"
-                      VerticalScrollBarVisibility="Disabled">
-        <Grid MinWidth="{Binding #RackScroll.Viewport.Width}">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="264"/>
-            <!-- Never squeezed below a usable width; the grid scrolls sideways instead. -->
-            <ColumnDefinition Width="*" MinWidth="420"/>
-          </Grid.ColumnDefinitions>
+        <!-- Keep the note rail and partial list compact so the Sound/FX editor receives a finite
+             width and its controls can wrap instead of extending the rack horizontally. -->
+        <Grid Grid.Row="1" ColumnDefinitions="88,240,*">
 
 
             <ContentControl Grid.Column="0" Content="{Binding NoteRail}" Margin="0,0,8,0"/>
@@ -245,7 +235,7 @@
                             </StackPanel>
                         </TabItem.Header>
                         <ScrollViewer Name="SoundScroll"
-                                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <!-- MinHeight = viewport so the envelope row (*) fills a tall window. -->
                             <Grid DataContext="{Binding SelectedPartial}" x:DataType="vm:SNSPartialViewModel"
                                   MinHeight="{Binding #SoundScroll.Bounds.Height}"
@@ -255,15 +245,15 @@
                 <Border Grid.Row="0" Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,12">
                     <StackPanel Spacing="8">
                         <TextBlock Text="Oscillator" FontWeight="Bold"/>
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                             <StackPanel Spacing="1">
                                 <TextBlock Text="Waveform" Classes="sliderLabel" ToolTip.Tip="OSC Wave"/>
-                                <ComboBox ItemsSource="{Binding OscWave.Options}"
+                                <ComboBox Width="180" ItemsSource="{Binding OscWave.Options}"
                                           SelectedItem="{Binding OscWave.Value, Mode=TwoWay}"/>
                             </StackPanel>
                             <StackPanel Spacing="1">
                                 <TextBlock Text="Variation" Classes="sliderLabel"/>
-                                <ComboBox ItemsSource="{Binding OscWaveVariation.Options}"
+                                <ComboBox Width="180" ItemsSource="{Binding OscWaveVariation.Options}"
                                           SelectedItem="{Binding OscWaveVariation.Value, Mode=TwoWay}"/>
                             </StackPanel>
                             <StackPanel Spacing="1" Width="76">
@@ -274,9 +264,9 @@
                                 <TextBlock Text="Detune" Classes="sliderLabel" ToolTip.Tip="OSC Detune (Flat / Center / Sharp)"/>
                                 <controls:RotaryKnob Minimum="-50" Maximum="50" Value="{Binding OscDetune.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobPitchDriftBrush}"/>
                             </StackPanel>
-                        </StackPanel>
+                        </WrapPanel>
 
-                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding ShowsPulseWidth}">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8" IsVisible="{Binding ShowsPulseWidth}">
                             <StackPanel Spacing="1" Width="76">
                                 <TextBlock Text="Pulse Width" Classes="sliderLabel" ToolTip.Tip="OSC Pulse Width"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding OscPulseWidth.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobCommonBrush}"/>
@@ -289,26 +279,26 @@
                                 <TextBlock Text="PWM Depth" Classes="sliderLabel" ToolTip.Tip="OSC Pulse Width Mod Depth"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding OscPwmDepth.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobLfoBrush}"/>
                             </StackPanel>
-                        </StackPanel>
+                        </WrapPanel>
 
                         <StackPanel Spacing="1" Width="76" IsVisible="{Binding ShowsSuperSawDetune}">
                             <TextBlock Text="Super Saw Detune" Classes="sliderLabel" ToolTip.Tip="Super Saw Detune"/>
                             <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding SuperSawDetune.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobPitchDriftBrush}"/>
                         </StackPanel>
 
-                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding ShowsPcm}">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8" IsVisible="{Binding ShowsPcm}">
                             <StackPanel Spacing="1">
                                 <TextBlock Text="PCM Wave" Classes="sliderLabel" ToolTip.Tip="Wave Number"/>
-                                <ComboBox MaxDropDownHeight="300" Width="220"
+                                <ComboBox MaxDropDownHeight="300" Width="180"
                                           ItemsSource="{Binding WaveNumber.Options}"
                                           SelectedItem="{Binding WaveNumber.Value, Mode=TwoWay}"/>
                             </StackPanel>
                             <StackPanel Spacing="1">
                                 <TextBlock Text="PCM Gain (dB)" Classes="sliderLabel" ToolTip.Tip="Wave Gain"/>
-                                <ComboBox ItemsSource="{Binding WaveGain.Options}"
+                                <ComboBox Width="120" ItemsSource="{Binding WaveGain.Options}"
                                           SelectedItem="{Binding WaveGain.Value, Mode=TwoWay}"/>
                             </StackPanel>
-                        </StackPanel>
+                        </WrapPanel>
 
                         <Button HorizontalAlignment="Left" Content="Advanced oscillator parameters…"
                                 Command="{Binding #Root.((vm:SNSynthToneEditorViewModel)DataContext).AdvancedOscillatorCommand}"/>
@@ -319,11 +309,11 @@
                 <Border Grid.Row="1" Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,12">
                     <StackPanel Spacing="8">
                         <TextBlock Text="Pitch" FontWeight="Bold"/>
-                        <DockPanel>
+                        <StackPanel Spacing="8">
                             <!-- Tone-wide pitch controls (apply to the whole tone, not just this partial) -->
-                            <StackPanel DockPanel.Dock="Right" Spacing="1" Margin="16,0,0,0">
+                            <StackPanel Spacing="1">
                                 <TextBlock Text="Octave / Bend (whole tone)" Opacity="0.7"/>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                                     <StackPanel Spacing="1">
                                         <TextBlock Text="Octave" ToolTip.Tip="Octave Shift"/>
                                         <controls:RotaryKnob Minimum="-3" Maximum="3"
@@ -339,7 +329,7 @@
                                         <controls:RotaryKnob Minimum="0" Maximum="24"
                                                        Value="{Binding #Root.((vm:SNSynthToneEditorViewModel)DataContext).Header.PitchBendDown.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobPitchBrush}"/>
                                     </StackPanel>
-                                </StackPanel>
+                                </WrapPanel>
                             </StackPanel>
                             <!-- Per-partial pitch envelope (bipolar: up = sharp, down = flat) -->
                             <StackPanel Spacing="4">
@@ -355,7 +345,7 @@
                                     AxisBrush="{StaticResource SnEnvelopeAxisBrush}"
                                     HandleBrush="{StaticResource SnEnvelopeHandleBrush}"
                                     FocusBrush="{StaticResource SnEnvelopeFocusBrush}"/>
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                                     <StackPanel Spacing="1">
                                         <TextBlock Text="Attack" ToolTip.Tip="OSC Pitch Env Attack Time"/>
                                         <controls:RotaryKnob Minimum="0" Maximum="127"
@@ -371,9 +361,9 @@
                                         <controls:RotaryKnob Minimum="-63" Maximum="63"
                                                        Value="{Binding PitchEnvDepth.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobPitchBrush}"/>
                                     </StackPanel>
-                                </StackPanel>
+                                </WrapPanel>
                             </StackPanel>
-                        </DockPanel>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 
@@ -381,8 +371,8 @@
                 <Border Grid.Row="2" Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,12">
                     <StackPanel Spacing="8">
                         <TextBlock Text="Filter" FontWeight="Bold"/>
-                        <DockPanel>
-                            <StackPanel DockPanel.Dock="Right" Spacing="1" Margin="16,0,0,0">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="8">
+                            <StackPanel Spacing="1">
                                 <TextBlock Text="Slope" ToolTip.Tip="Filter Slope"/>
                                 <ToggleSwitch OnContent="Steep 24 dB" OffContent="Gentle 12 dB"
                                               IsChecked="{Binding FilterSlopeSteep.Value, Mode=TwoWay}"/>
@@ -397,7 +387,7 @@
                                     </ListBox.ItemsPanel>
                                 </ListBox>
                             </StackPanel>
-                        </DockPanel>
+                        </WrapPanel>
 
                         <!-- Interactive filter response: drag = Cutoff (X) / Resonance (Y); Mode/Slope above redraw it. -->
                         <controls:FilterCurveControl Height="150"
@@ -412,7 +402,7 @@
                             AxisBrush="{StaticResource SnEnvelopeAxisBrush}"
                             HandleBrush="{StaticResource SnEnvelopeHandleBrush}"/>
 
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                             <StackPanel Spacing="1">
                                 <TextBlock Text="Cutoff (Brightness)" ToolTip.Tip="Filter Cutoff"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127"
@@ -423,7 +413,7 @@
                                 <controls:RotaryKnob Minimum="0" Maximum="127"
                                                Value="{Binding FilterResonance.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
                             </StackPanel>
-                        </StackPanel>
+                        </WrapPanel>
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <StackPanel Spacing="1" Width="76">
                                 <TextBlock Text="HPF Cutoff" Classes="sliderLabel" ToolTip.Tip="HPF Cutoff"/>
@@ -439,7 +429,7 @@
                 <Border Grid.Row="3" Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,12">
                     <StackPanel Spacing="8">
                         <TextBlock Text="Amp" FontWeight="Bold"/>
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                             <StackPanel Spacing="1" Width="76">
                                 <TextBlock Text="Level" Classes="sliderLabel" ToolTip.Tip="AMP Level"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding AmpLevel.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
@@ -448,7 +438,7 @@
                                 <TextBlock Text="Pan (L / C / R)" Classes="sliderLabel" ToolTip.Tip="AMP Pan"/>
                                 <controls:RotaryKnob Minimum="-64" Maximum="63" Value="{Binding AmpPan.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobPanBrush}"/>
                             </StackPanel>
-                        </StackPanel>
+                        </WrapPanel>
                         <Button HorizontalAlignment="Left" Content="Advanced amp parameters…"
                                 Command="{Binding #Root.((vm:SNSynthToneEditorViewModel)DataContext).AdvancedAmpCommand}"/>
                     </StackPanel>
@@ -457,9 +447,9 @@
                 <!-- Combined Amp + Filter envelope (shared axes), fills remaining height -->
                 <Border Grid.Row="4" Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10">
                     <Grid RowDefinitions="Auto,*,Auto">
-                        <DockPanel Grid.Row="0">
+                        <StackPanel Grid.Row="0" Spacing="4">
                             <TextBlock Text="Envelopes — Amp + Filter (shared time / level)" FontWeight="Bold"/>
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+                            <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="8">
                                 <TextBlock Text="Filter Depth" VerticalAlignment="Center" ToolTip.Tip="Filter Env Depth"/>
                                 <controls:RotaryKnob Minimum="-63" Maximum="63"
                                         Value="{Binding FilterEnvDepth.Value, Mode=TwoWay}" VerticalAlignment="Center" AccentBrush="{StaticResource KnobFilterBrush}"/>
@@ -468,8 +458,8 @@
                                     <ComboBoxItem>Amp</ComboBoxItem>
                                     <ComboBoxItem>Filter</ComboBoxItem>
                                 </ComboBox>
-                            </StackPanel>
-                        </DockPanel>
+                            </WrapPanel>
+                        </StackPanel>
                         <controls:DualAdsrEnvelopeControl Grid.Row="1" MinHeight="180" Margin="0,8"
                             ActiveEnvelope="{Binding ActiveEnvelope, Mode=TwoWay}"
                             AmpAttack="{Binding AmpEnvAttack.Value, Mode=TwoWay}"
@@ -492,20 +482,20 @@
                         <Grid Grid.Row="2" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="Amp A/D/S/R" Foreground="{StaticResource SnAmpEnvelopeBrush}"
                                        VerticalAlignment="Center" Margin="0,0,8,2"/>
-                            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,2">
+                            <WrapPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,2">
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding AmpEnvAttack.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding AmpEnvDecay.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding AmpEnvSustain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding AmpEnvRelease.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
-                            </StackPanel>
+                            </WrapPanel>
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="Filter A/D/S/R" Foreground="{StaticResource SnFilterEnvelopeBrush}"
                                        VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <WrapPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding FilterEnvAttack.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding FilterEnvDecay.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding FilterEnvSustain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
                                 <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding FilterEnvRelease.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
-                            </StackPanel>
+                            </WrapPanel>
                         </Grid>
                     </Grid>
                 </Border>
@@ -604,6 +594,5 @@
                 </StackPanel>
             </Grid>
         </Grid>
-        </ScrollViewer>
     </Grid>
 </UserControl>
