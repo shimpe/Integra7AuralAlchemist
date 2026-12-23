@@ -17,7 +17,7 @@
         <StackPanel Spacing="10">
 
             <!-- Title + bypass -->
-            <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+            <WrapPanel Orientation="Horizontal" ItemSpacing="24" LineSpacing="8">
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                     <TextBlock Text="Multi-Effect" FontWeight="Bold"/>
                     <TextBlock Text="— applies to the whole tone" Opacity="0.6" VerticalAlignment="Bottom"/>
@@ -26,10 +26,10 @@
                     <TextBlock Text="Bypass" ToolTip.Tip="Sets the effect to Thru (no effect); flips back to your last effect."/>
                     <ToggleSwitch OnContent="On" OffContent="Off" IsChecked="{Binding Bypass, Mode=TwoWay}"/>
                 </StackPanel>
-            </StackPanel>
+            </WrapPanel>
 
             <!-- Sends -->
-            <StackPanel Orientation="Horizontal" Spacing="6">
+            <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                 <StackPanel Spacing="1" Width="76">
                     <TextBlock Classes="sliderLabel" Text="Chorus send" ToolTip.Tip="MFX Chorus Send Level"/>
                     <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding ChorusSend.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFxBrush}"/>
@@ -38,7 +38,7 @@
                     <TextBlock Classes="sliderLabel" Text="Reverb send" ToolTip.Tip="MFX Reverb Send Level"/>
                     <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding ReverbSend.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFxBrush}"/>
                 </StackPanel>
-            </StackPanel>
+            </WrapPanel>
 
             <Border Height="1" Background="{StaticResource SnEnvelopeAxisBrush}"/>
 

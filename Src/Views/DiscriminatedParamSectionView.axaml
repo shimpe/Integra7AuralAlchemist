@@ -5,7 +5,7 @@
              x:DataType="vm:DiscriminatedParamSectionViewModel" x:CompileBindings="True"
              x:Class="Integra7AuralAlchemist.Views.DiscriminatedParamSectionView">
     <StackPanel Spacing="10">
-        <StackPanel Orientation="Horizontal" Spacing="16">
+        <WrapPanel Orientation="Horizontal" ItemSpacing="16" LineSpacing="8">
             <!-- Hidden when there is only one family to choose from, so a short type list is picked
                  straight from the Type combo instead of through a combo with a single entry. -->
             <StackPanel Spacing="2" IsVisible="{Binding HasFamilies}">
@@ -18,7 +18,7 @@
                 <ComboBox MinWidth="220" ItemsSource="{Binding ValuesInFamily}"
                           SelectedItem="{Binding SelectedValue, Mode=TwoWay}"/>
             </StackPanel>
-        </StackPanel>
+        </WrapPanel>
         <TextBlock Text="{Binding SelectedValue, StringFormat='{}{0} — parameters'}"
                    FontWeight="Bold" IsVisible="{Binding HasParams}"/>
         <TextBlock Text="No extra parameters for this selection." Opacity="0.6"

@@ -16,11 +16,11 @@
     <StackPanel Spacing="10" Margin="0,0,0,8">
 
         <!-- Per-key copy/paste/init (applies to the whole drum key) -->
-        <StackPanel Orientation="Horizontal" Spacing="8">
+        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
             <Button Content="Copy drum" Command="{Binding CopyDrumCommand}"/>
             <Button Content="Paste drum" Command="{Binding PasteDrumCommand}"/>
             <Button Content="Init drum" Command="{Binding InitDrumCommand}"/>
-        </StackPanel>
+        </WrapPanel>
 
         <TabControl>
             <!-- Wave / Pitch / Filter: filled in Phases 3-4 -->
@@ -56,7 +56,7 @@
                                     AxisBrush="{StaticResource SnEnvelopeAxisBrush}"
                                     LabelBrush="{StaticResource SnEnvelopeHandleBrush}"
                                     HighlightBrush="{StaticResource SnEnvelopeFocusBrush}"/>
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                                     <TextBlock Text="Edit layer" VerticalAlignment="Center"/>
                                     <ComboBox ItemsSource="{Binding Wmts}" SelectedIndex="{Binding SelectedWmtIndex, Mode=TwoWay}">
                                         <ComboBox.ItemTemplate>
@@ -65,7 +65,7 @@
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>
                                     </ComboBox>
-                                </StackPanel>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
                         <ContentControl Content="{Binding SelectedWmt}"/>
@@ -161,14 +161,14 @@
                     <StackPanel Spacing="6" Margin="0,8,0,8">
                         <Border Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10">
                             <StackPanel Spacing="8">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                                     <TextBlock Text="Filter (TVF)" FontWeight="Bold" VerticalAlignment="Center"/>
                                     <StackPanel Spacing="1">
                                         <TextBlock Text="Type" ToolTip.Tip="TVF Filter Type"/>
                                         <ComboBox ItemsSource="{Binding TvfFilterType.Options}"
                                                   SelectedItem="{Binding TvfFilterType.Value, Mode=TwoWay}"/>
                                     </StackPanel>
-                                </StackPanel>
+                                </WrapPanel>
                                 <controls:FilterCurveControl Height="150"
                                     Mode="{Binding FilterCurveMode}"
                                     Steep="{Binding FilterCurveSteep}"
@@ -380,7 +380,7 @@
                         <Border Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10">
                             <StackPanel Spacing="8">
                                 <TextBlock Text="Identity" FontWeight="Bold"/>
-                                <StackPanel Spacing="1" Width="320">
+                                <StackPanel Spacing="1" Width="240">
                                     <TextBlock Text="Name" ToolTip.Tip="Partial Name"/>
                                     <TextBox Text="{Binding PartialName.Value, Mode=TwoWay}"/>
                                 </StackPanel>

@@ -126,7 +126,7 @@
                         <Border Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10">
                             <StackPanel Spacing="8">
                                 <TextBlock Text="Character" FontWeight="Bold"/>
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                                     <StackPanel Spacing="1" Width="76">
                                         <TextBlock Text="Brightness (Cutoff)" Classes="sliderLabel" ToolTip.Tip="Cutoff Offset"/>
                                         <controls:RotaryKnob Minimum="-64" Maximum="63" Value="{Binding CutoffOffset.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobFilterBrush}"/>
@@ -143,8 +143,8 @@
                                         <TextBlock Text="Release" Classes="sliderLabel" ToolTip.Tip="Release Time Offset"/>
                                         <controls:RotaryKnob Minimum="-64" Maximum="63" Value="{Binding ReleaseOffset.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                                     </StackPanel>
-                                </StackPanel>
-                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                </WrapPanel>
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                                     <StackPanel Spacing="1" Width="76">
                                         <TextBlock Text="Vibrato Rate" Classes="sliderLabel" ToolTip.Tip="Vibrato Rate"/>
                                         <controls:RotaryKnob Minimum="-64" Maximum="63" Value="{Binding VibratoRate.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobLfoBrush}"/>
@@ -157,7 +157,7 @@
                                         <TextBlock Text="Vibrato Delay" Classes="sliderLabel" ToolTip.Tip="Vibrato Delay"/>
                                         <controls:RotaryKnob Minimum="-64" Maximum="63" Value="{Binding VibratoDelay.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobLfoBrush}"/>
                                     </StackPanel>
-                                </StackPanel>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
 

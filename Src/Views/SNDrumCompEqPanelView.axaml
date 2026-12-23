@@ -9,7 +9,7 @@
 
         <!-- Unit selector -->
         <Border Background="{StaticResource SnPanelBackgroundBrush}" CornerRadius="6" Padding="10">
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                 <TextBlock Text="Comp / EQ unit" VerticalAlignment="Center"/>
                 <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit, Mode=TwoWay}">
                     <ComboBox.ItemTemplate>
@@ -18,7 +18,7 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-            </StackPanel>
+            </WrapPanel>
         </Border>
 
         <!-- Compressor (bound to the selected unit) -->
@@ -30,7 +30,7 @@
                     <ToggleSwitch DockPanel.Dock="Right" OnContent="On" OffContent="Off"
                                   IsChecked="{Binding CompSwitch.Value, Mode=TwoWay}"/>
                 </DockPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                     <StackPanel Spacing="1">
                         <TextBlock Text="Ratio" ToolTip.Tip="Compressor Ratio"/>
                         <ComboBox ItemsSource="{Binding CompRatio.Options}" SelectedItem="{Binding CompRatio.Value, Mode=TwoWay}"/>
@@ -43,8 +43,8 @@
                         <TextBlock Text="Release" ToolTip.Tip="Release Time"/>
                         <ComboBox ItemsSource="{Binding CompRelease.Options}" SelectedItem="{Binding CompRelease.Value, Mode=TwoWay}"/>
                     </StackPanel>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                     <StackPanel Spacing="1" Width="76">
                         <TextBlock Text="Threshold"/>
                         <controls:RotaryKnob Minimum="0" Maximum="127" Value="{Binding CompThreshold.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
@@ -53,7 +53,7 @@
                         <TextBlock Text="Output Gain"/>
                         <controls:RotaryKnob Minimum="0" Maximum="24" Unit="dB" Value="{Binding CompGain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                     </StackPanel>
-                </StackPanel>
+                </WrapPanel>
             </StackPanel>
         </Border>
 
@@ -66,7 +66,7 @@
                     <ToggleSwitch DockPanel.Dock="Right" OnContent="On" OffContent="Off"
                                   IsChecked="{Binding EqSwitch.Value, Mode=TwoWay}"/>
                 </DockPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                     <StackPanel Spacing="1">
                         <TextBlock Text="Low Freq (Hz)"/>
                         <ComboBox ItemsSource="{Binding EqLowFreq.Options}" SelectedItem="{Binding EqLowFreq.Value, Mode=TwoWay}"/>
@@ -75,8 +75,8 @@
                         <TextBlock Text="Low Gain"/>
                         <controls:RotaryKnob Minimum="-15" Maximum="15" Unit="dB" Value="{Binding EqLowGain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                     </StackPanel>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                     <StackPanel Spacing="1">
                         <TextBlock Text="Mid Freq (Hz)"/>
                         <ComboBox ItemsSource="{Binding EqMidFreq.Options}" SelectedItem="{Binding EqMidFreq.Value, Mode=TwoWay}"/>
@@ -89,8 +89,8 @@
                         <TextBlock Text="Mid Gain"/>
                         <controls:RotaryKnob Minimum="-15" Maximum="15" Unit="dB" Value="{Binding EqMidGain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                     </StackPanel>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="8">
                     <StackPanel Spacing="1">
                         <TextBlock Text="High Freq (Hz)"/>
                         <ComboBox ItemsSource="{Binding EqHighFreq.Options}" SelectedItem="{Binding EqHighFreq.Value, Mode=TwoWay}"/>
@@ -99,7 +99,7 @@
                         <TextBlock Text="High Gain"/>
                         <controls:RotaryKnob Minimum="-15" Maximum="15" Unit="dB" Value="{Binding EqHighGain.Value, Mode=TwoWay}" AccentBrush="{StaticResource KnobAmpBrush}"/>
                     </StackPanel>
-                </StackPanel>
+                </WrapPanel>
             </StackPanel>
         </Border>
     </StackPanel>

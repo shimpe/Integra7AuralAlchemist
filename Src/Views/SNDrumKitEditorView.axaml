@@ -65,18 +65,9 @@
         </Border>
 
         <!-- ===== Rail + selected drum ===== -->
-        <!-- Scrolls sideways when the window is too narrow for the rack, the partial list and a
-             usable parameter editor. MinWidth keeps the grid filling the window while it fits, so the
-             star column still stretches and no bar appears; below that the grid keeps its natural
-             width and scrolls, instead of squeezing the editor down to nothing. -->
-        <ScrollViewer Grid.Row="1" x:Name="RackScroll" HorizontalScrollBarVisibility="Auto"
-                      VerticalScrollBarVisibility="Disabled">
-        <Grid MinWidth="{Binding #RackScroll.Viewport.Width}">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="340"/>
-            <!-- Never squeezed below a usable width; the grid scrolls sideways instead. -->
-            <ColumnDefinition Width="*" MinWidth="420"/>
-          </Grid.ColumnDefinitions>
+        <!-- Keep the note rail compact so the selected drum editor can use the remaining width and
+             wrap its controls instead of forcing the whole rack to scroll sideways. -->
+        <Grid Grid.Row="1" ColumnDefinitions="240,*">
 
 
             <!-- Note rail: low note at the bottom (VM orders 88 -> 27) -->
@@ -145,6 +136,5 @@
                 </TabItem>
             </TabControl>
         </Grid>
-        </ScrollViewer>
     </Grid>
 </UserControl>
